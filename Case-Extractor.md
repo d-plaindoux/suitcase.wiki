@@ -12,11 +12,13 @@ public interface Case<T> {
     Option<List<Object>> unapply(T t);
 }
 ```
+
 The generic type <tt>T</tt> is the datatype which may be decomposed by the implementation.
 The decomposition is done calling the <tt>unapply</tt> method which may returns a list
-of data captured by the pattern matching process.
+of data captured by the pattern matching process. The <tt>Option</tt> result may denotes the success of 
+the extractor or not.
 
-### Peano Extractors
+### Natural integer denoted by Peano terms
 
 #### Zero Case
 
@@ -26,7 +28,7 @@ public class Zero implements Case<Integer> {
         if (value == 0) {
             return new Option.Some<>(Arrays.asList());
         } else {
-            return new Option.Non<>();
+            return new Option.None<>();
         }
     }
 }
@@ -50,13 +52,24 @@ public class Succ implements Case<Integer> {
 }
 ```
 
-### All together ...
+### Putting all together ...
+
+From these definitions a specific class enabling peano pattern can be proposed in order to
+mimic Scala case classes and case object. 
+
+``` scala
+trait Peano
+case object Zero extends Peano
+case class Succ(Peano p) extends Peano
+```
+
+This can be done naturally by the following 
+factory.
 
 ``` java
-public final class Peano {
-    public static Case<Integer> Zero = new Zero();
-
-    public static Case<Integer> Succ(Object object) {
+public interface Peano {
+    static Case<Integer> Zero = new Zero();
+    static Case<Integer> Succ(Object object) {
         return new Succ(object);
     }
 }
@@ -64,13 +77,38 @@ public final class Peano {
 
 ### Peano decomposition in action
 
+#### Checking integers
+
 ``` java
 // Peano static import ...
 
 public boolean isZero(int value) {
     return Matcher.<Integer,Boolean>create().
-               caseOf(Zero).then.constant(true).
-               caseOf(Succ(_)).then.constant(false).
+               caseOf(Zero).then.value(true).
+               caseOf(_).then.value(false).
                match(value);
+}
+```
+
+#### Adding integers ... using Java 8 lambdas 
+
+``` java
+public int add(int left, int right) {
+    return Matcher.<Integer,Integer>create().
+               caseOf(Zero).then.value(right).
+               caseOf(Succ(var)).then.function((Integer var) -> 1 + add(var,right)).
+               match(left);
+}
+```
+
+#### Even integers ... using Java 8 lambdas 
+
+``` java
+public int isEven(int left, int right) {
+    return Matcher.<Integer,Boolen>create().
+               caseOf(Zero).then.value(true).
+               caseOf(Succ(Succ(var))).then.function((Integer var) -> isEven(var)).
+               caseOf(Succ(_)).then.value(false).
+               match(left);
 }
 ```
