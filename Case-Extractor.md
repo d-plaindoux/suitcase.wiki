@@ -17,6 +17,8 @@ of data captured by the pattern matching process.
 
 ### Peano Extractors
 
+#### Zero Case
+
 <pre>
     public static class Zero implements Case&lt;Integer> {
         public Option&lt;List&lt;Object>> unapply(Integer integer) {
