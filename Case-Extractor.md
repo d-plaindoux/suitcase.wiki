@@ -54,9 +54,8 @@ public class Succ implements Case<Integer> {
 
 ``` java
 public final class Peano {
-    public static Case<Integer> Zero() {
-        return new Zero();
-    }
+    public static Case<Integer> Zero = new Zero();
+
     public static Case<Integer> Succ(Object object) {
         return new Succ(object);
     }
@@ -70,7 +69,7 @@ public final class Peano {
 
 public boolean isZero(int value) {
     return Matcher.<Integer,Boolean>create().
-               caseOf(Zero()).then.constant(true).
+               caseOf(Zero).then.constant(true).
                caseOf(Succ(_)).then.constant(false).
                match(value);
 }
