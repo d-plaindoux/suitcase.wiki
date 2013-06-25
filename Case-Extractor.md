@@ -21,8 +21,8 @@ of data captured by the pattern matching process.
 
 <pre>
     public static class Zero implements Case&lt;Integer> {
-        public Option&lt;List&lt;Object>> unapply(Integer integer) {
-            if (integer == 0) {
+        public Option&lt;List&lt;Object>> unapply(Integer value) {
+            if (value == 0) {
                 return new Option.Some&lt;>(Arrays.asList());
             } else {
                 return new Option.None&lt;>();
@@ -31,7 +31,7 @@ of data captured by the pattern matching process.
     }
 </pre>
 
-#### Succ Case
+#### Succ(?) Case
 
 <pre>
     public static class Succ implements Case&lt;Integer> {
@@ -39,9 +39,9 @@ of data captured by the pattern matching process.
         public Succ(Object o1) {
             this.value = Cases.fromObject(o1);
         }
-        public Option&lt;List&lt;Object>> unapply(Integer integer) {
-            if (integer > 0) {
-                return this.value.unapply(integer - 1);
+        public Option&lt;List&lt;Object>> unapply(Integer value) {
+            if (value > 0) {
+                return this.value.unapply(value - 1);
             } else {
                 return new Option.None&lt;>();
             }
