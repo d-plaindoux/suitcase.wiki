@@ -14,3 +14,17 @@ public interface Case&lt;T> {
 The generic type <tt>T</tt> is the datatype which may be decomposed by the implementation.
 The decomposition is done calling the <tt>unapply</tt> method which may returns a list
 of data captured by the pattern matching process.
+
+### Peano Extractors
+
+<pre>
+    public static class Zero implements Case&lt;Integer> {
+        public Option&lt;List&lt;Object>> unapply(Integer integer) {
+            if (integer == 0) {
+                return new Option.Some&lt;>(Arrays.asList());
+            } else {
+                return new Option.None&lt;>();
+            }
+        }
+    }
+</pre>
