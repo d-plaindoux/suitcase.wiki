@@ -1,4 +1,4 @@
-## Matching and Equality
+### Matching and Equality
 
 This pattern matching offers a simple mechanism for simple object selection based on intrinsic equality.
 This is available for basic values like boolean, integers etc. and POJOs.
