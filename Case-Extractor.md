@@ -42,9 +42,9 @@ public static class Succ implements Case<Integer> {
     }
     public Option<List<Object>> unapply(Integer value) {
         if (value > 0) {
-            return this.value.unapply(value - 1);
+            return this.value.unapply(value - 1); // Perform inner case
         } else {
-            return new Option.None&lt;>();
+            return new Option.None<>();
         }
     }
 }
