@@ -5,5 +5,7 @@ code dissemination and finally brakes incremental compilation approach.
 In addition such mechanism only enables selection based on types and does not provides a simple and
 intuitive mechanism filtering objects using their values i.e. attributes.
 
-For this purpose a simple pattern matching inspired by Scala [extractor object](http://www.scala-lang.org/node/112)
-has been designed.
+For this purpose a simple pattern matching inspired by Scala [extractor object](http://www.scala-lang.org/node/112) has been designed.
+
+In this document we cover problematic linked to structural decomposition of objects using standard 
+mechanisms like dynamic type checking and object equality. 
