@@ -71,7 +71,7 @@ public final class Peano {
 public boolean isZero(int value) {
     return Matcher.<Integer,Boolean>create().
                isZero.caseOf(Zero()).then.constant(true).
-               isZero.caseOf(Succ(_)).then.constant(false)
+               isZero.caseOf(Succ(_)).then.constant(false).
                match(value);
 }
 ```
