@@ -48,3 +48,11 @@ of data captured by the pattern matching process.
         }
     }
 </pre>
+
+### Peano decomposition in action
+
+<pre>
+final Match&lt;Integer,Boolean> isZero = Matcher.create();
+isZero.caseOf(Zero()).then.constant(true);
+isZero.caseOf(Succ(_)).then.constant(false);
+</pre>
