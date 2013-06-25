@@ -50,13 +50,28 @@ public class Succ implements Case<Integer> {
 }
 ```
 
+### All together ...
+
+``` java
+public final class Peano {
+    public static Case<Integer> Zero() {
+        return new Zero();
+    }
+    public static Case<Integer> Succ(Object object) {
+        return new Succ(object);
+    }
+}
+```
+
 ### Peano decomposition in action
 
 ``` java
+// Peano static import ...
+
 final Match<Integer,Boolean> isZero = Matcher.create();
 
-isZero.caseOf(new Zero()).then.constant(true);
-isZero.caseOf(new Succ(_)).then.constant(false);
+isZero.caseOf(Zero()).then.constant(true);
+isZero.caseOf(Succ(_)).then.constant(false);
 
 assert isZero.match(0);
 ```
