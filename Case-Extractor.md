@@ -11,6 +11,6 @@ public interface Case&lt;T> {
 }
 </pre>
 
-The generic <tt>T</tt> is the datatype which may be decomposed by the implementation.
+The generic type <tt>T</tt> is the datatype which may be decomposed by the implementation.
 The decomposition is done calling the <tt>unapply</tt> method which may returns a list
 of data captured by the pattern matching process.
