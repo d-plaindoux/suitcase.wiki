@@ -19,12 +19,12 @@ of data captured by the pattern matching process.
 #### Zero Case
 
 ``` java
-public static class Zero implements Case&lt;Integer> {
+public static class Zero implements Case<Integer> {
     public Option&lt;List&lt;Object>> unapply(Integer value) {
         if (value == 0) {
-            return new Option.Some&lt;>(Arrays.asList());
+            return new Option.Some<>(Arrays.asList());
         } else {
-            return new Option.None&lt;>();
+            return new Option.Non<>();
         }
     }
 }
@@ -33,7 +33,7 @@ public static class Zero implements Case&lt;Integer> {
 #### Succ(?) Case
 
 ``` java
-public static class Succ implements Case&lt;Integer> {
+public static class Succ implements Case<Integer> {
     private final Case<Integer> value;
     public Succ(Object o1) {
         this.value = Cases.fromObject(o1);
