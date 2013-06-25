@@ -8,4 +8,4 @@ intuitive mechanism filtering objects using their values i.e. attributes.
 For this purpose a simple pattern matching inspired by Scala [extractor object](http://www.scala-lang.org/node/112) has been designed.
 
 In this document we cover problematic linked to structural decomposition of objects using standard 
-mechanisms like dynamic type checking and object equality [Basic Matching](https://github.com/d-plaindoux/suitcase/wiki/Basic-Matching).
+mechanisms like dynamic type checking and object equality [see Basic Matching](https://github.com/d-plaindoux/suitcase/wiki/Basic-Matching).
