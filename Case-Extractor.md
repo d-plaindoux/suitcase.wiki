@@ -54,4 +54,5 @@ public static class Succ implements Case<Integer> {
 final Match<Integer,Boolean> isZero = Matcher.create();
 isZero.caseOf(new Zero()).then.constant(true);
 isZero.caseOf(new Succ(_)).then.constant(false);
+assert isZero.match(0);
 ```
