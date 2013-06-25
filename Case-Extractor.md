@@ -21,7 +21,7 @@ of data captured by the pattern matching process.
 #### Zero Case
 
 ``` java
-public static class Zero implements Case<Integer> {
+public class Zero implements Case<Integer> {
     public Option<List<Object>> unapply(Integer value) {
         if (value == 0) {
             return new Option.Some<>(Arrays.asList());
@@ -35,7 +35,7 @@ public static class Zero implements Case<Integer> {
 #### Succ(?) Case
 
 ``` java
-public static class Succ implements Case<Integer> {
+public class Succ implements Case<Integer> {
     private final Case<Integer> value;
     public Succ(Object o1) {
         this.value = Cases.fromObject(o1);
