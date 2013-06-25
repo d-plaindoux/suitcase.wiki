@@ -1,3 +1,8 @@
+### Matching any Object
+
+The first simple pattern is the one able to accept any object without condition. This is proposed in
+SuitCase by the pattern `_`.
+
 ### Matching and Equality
 
 This pattern matching offers a simple mechanism for simple object selection based on intrinsic equality.
