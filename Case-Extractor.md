@@ -22,7 +22,7 @@ of data captured by the pattern matching process.
 
 ``` java
 public static class Zero implements Case<Integer> {
-    public Option&lt;List&lt;Object>> unapply(Integer value) {
+    public Option<List<Object>> unapply(Integer value) {
         if (value == 0) {
             return new Option.Some<>(Arrays.asList());
         } else {
