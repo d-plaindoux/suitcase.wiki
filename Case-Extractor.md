@@ -1,4 +1,6 @@
-Like Scala the SuitCase proposes a simple method dedicated to object decomposition.
+Like Scala the SuitCase proposes a simple method dedicated to object decomposition. This pattern
+matching operation works with `Case` object able to capture and decompose object in order to 
+check and highlight encapsulated data hold by object internal states.
 
 ### Case specification
 
