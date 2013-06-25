@@ -68,10 +68,10 @@ public final class Peano {
 ``` java
 // Peano static import ...
 
-final Match<Integer,Boolean> isZero = Matcher.create();
-
-isZero.caseOf(Zero()).then.constant(true);
-isZero.caseOf(Succ(_)).then.constant(false);
-
-assert isZero.match(0);
+public boolean isZero(int value) {
+    return Matcher.<Integer,Boolean>create().
+               isZero.caseOf(Zero()).then.constant(true).
+               isZero.caseOf(Succ(_)).then.constant(false)
+               match(value);
+}
 ```
