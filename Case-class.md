@@ -106,11 +106,11 @@ public int add(int left, int right) {
 #### Even integers
 
 ``` java
-public int isEven(int left, int right) {
+public int isEven(int value) {
     return Matcher.<Integer,Boolen>create().
                caseOf(Zero).then.value(true).
                caseOf(Succ(Succ(var))).then.function((Integer var) -> isEven(var)).
                caseOf(Succ(_)).then.value(false).
-               match(left);
+               match(value);
 }
 ```
