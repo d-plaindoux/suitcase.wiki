@@ -63,19 +63,21 @@ case object Zero extends Peano
 case class Succ(Peano p) extends Peano
 ```
 
-This can be done naturally by the following 
-factory.
+This can be done naturally by the following factory.
 
 ``` java
-public interface Peano {
-    static Case<Integer> Zero = new Zero();
-    static Case<Integer> Succ(Object object) {
+public final class Peano {
+    static public Case<Integer> Zero = new Zero();
+    static public Case<Integer> Succ(Object object) {
         return new Succ(object);
     }
 }
 ```
 
 ### Peano decomposition in action
+
+Using these definitions we can therefore propose matchers. 
+The following examples are given using Java 8 lambda expressions.
 
 #### Checking integers
 
@@ -90,7 +92,7 @@ public boolean isZero(int value) {
 }
 ```
 
-#### Adding integers ... using Java 8 lambdas 
+#### Adding integers
 
 ``` java
 public int add(int left, int right) {
@@ -101,7 +103,7 @@ public int add(int left, int right) {
 }
 ```
 
-#### Even integers ... using Java 8 lambdas 
+#### Even integers
 
 ``` java
 public int isEven(int left, int right) {
