@@ -7,7 +7,7 @@ In parallel works have done based on XML document management using Pattern Match
 
 ### Case classes for XML matching
 
-* Tag(...) 
-* Text(...)
-* Seq(...)
-* OptRep()
+* Tag(Name, Contents) 
+* Text(String)
+* Seq(Contents)
+* OptRep(Contents)
