@@ -10,4 +10,5 @@ For this purpose a simple pattern matching inspired by Scala [extractor object](
 In this document we cover problematic linked to structural decomposition like:
 * [Type checking and object equality](./Basic-Matching),
 * [List decomposition](./Matching-List),
-* [Case class design](./Case-class).
+* [Case class design](./Case-class) and
+* [Matching XML](./Matching-XML).
