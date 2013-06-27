@@ -7,8 +7,7 @@ intuitive mechanism filtering objects using their values i.e. attributes.
 
 For this purpose a simple pattern matching inspired by Scala [extractor object](http://www.scala-lang.org/node/112) has been designed.
 
-In this document we cover problematic linked to structural decomposition of objects using standard 
-mechanisms like:
+In this document we cover problematic linked to structural decomposition like:
 * [Type checking and object equality](./Basic-Matching),
 * [List decomposition](./Matching-List),
 * [Case class design](./Case-class).
