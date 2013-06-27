@@ -8,5 +8,5 @@ intuitive mechanism filtering objects using their values i.e. attributes.
 For this purpose a simple pattern matching inspired by Scala [extractor object](http://www.scala-lang.org/node/112) has been designed.
 
 In this document we cover problematic linked to structural decomposition of objects using standard 
-mechanisms like dynamic type checking and object equality [see Basic Matching](https://github.com/d-plaindoux/suitcase/wiki/Basic-Matching). The SuitCase library also accept ad-hoc case pattern 
-[see Case Extractor](https://github.com/d-plaindoux/suitcase/wiki/Case-Extractor).
+mechanisms like dynamic type checking and object equality [see Basic Matching](./Basic-Matching). The SuitCase library also accept ad-hoc case pattern 
+[see Case Extractor](./Case-Extractor).
