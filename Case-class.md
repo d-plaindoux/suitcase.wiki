@@ -17,7 +17,7 @@ The decomposition is done calling the <tt>unapply</tt> method which may returns 
 of data captured by the pattern matching process. The <tt>Option</tt> result may denotes the success of 
 the extractor or not.
 
-### Natural integer denoted by Peano terms
+### Natural integer denoted by Peano axioms
 
 Since natural integers already exist in the language we propose two case classes able to denote
 integer in [the model of Peano axioms](http://en.wikipedia.org/wiki/Peano_axioms)
