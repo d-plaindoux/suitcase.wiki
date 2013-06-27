@@ -59,13 +59,15 @@ public class Succ implements Case<Integer> {
 From these definitions a specific class enabling peano pattern can be proposed in order to
 mimic Scala case classes and case object. 
 
+For instance such case classes can be designed as follow where Zero is an object.
+
 ``` scala
 trait Peano
 case object Zero extends Peano
 case class Succ(Peano p) extends Peano
 ```
 
-This can be done naturally by the following factory.
+With Java this can be done naturally by the following factory where Zero is a case object.
 
 ``` java
 public final class Peano {
