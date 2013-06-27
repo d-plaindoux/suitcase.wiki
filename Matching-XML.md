@@ -7,9 +7,10 @@ In parallel works have done based on XML document management using Pattern Match
 
 ### Case classes for XML matching
 
-* `Tag(`Name`,` Contents`)` 
-* `Text(`String`)`
-* `Seq(`Contents`)`
-* `Opt(`Contents`)`
-* `Rep(`Contents`)`
-* `OptRep(`Contents`)`
+Contents ::=
+1. `Tag(`Name`,` Contents`)` 
+2.`Text(`String`)`
+3. `Seq(`Contents`)`
+4. `Opt(`Contents`)`
+5. `Rep(`Contents`)`
+6. `OptRep(`Contents`)`
