@@ -19,6 +19,23 @@ isZero.caseOf(_).then.value(false);
 isZero.match(0); // == true
 ```
 
+### Matching using Regular Expressions
+
+Indeed a string can be matched using inherited equality predicate but the selection can also be performed using
+more complex structure like regular expressions. In the next example each sentence starting with <tt>Hello,</tt>
+and ending with <tt>!</tt> are matched returning <tt>true</tt>. Any other sentences are not matched and then the
+result is <tt>false</tt>.
+
+<pre>
+  final Matcher&lt;String, Boolean> typeCase = Matcher.create();
+
+  typeCase.caseOf(Regex("Hello,.*!")).then.value(true);
+  typeCase.caseOf(_).then.value(false);
+
+  typeCase.match("Hello, World!);   // == true
+  typeCase.match("Bob, Hello");     // == false
+</pre>
+
 ### Matching and Typing
 
 This pattern matching also offers a simple mechanism able to discriminate objects using their types.
