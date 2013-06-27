@@ -1,5 +1,5 @@
 The pattern system is open and accept ad-hoc cases. For instance for the `Lists` two patterns are available:
-* `Empty()` for the empty list and
+* `Empty` for the empty list and
 * `Cons(?,?)` for lists containing at least one element.
 
 ### Matching empty list
