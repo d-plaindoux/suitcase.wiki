@@ -4,8 +4,7 @@ check and highlight encapsulated data hold by object internal states.
 
 ### Case specification
 
-The object decomposition capability can proposed designing a class implementing the
-following interface. 
+The object decomposition capability is given by a class implementing the following interface. 
 
 ``` java
 public interface Case<T> {
