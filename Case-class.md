@@ -19,6 +19,9 @@ the extractor or not.
 
 ### Natural integer denoted by Peano terms
 
+Since natural integers already exist in the language we propose two case classes able to denote
+integer in [the model of Peano axioms](http://en.wikipedia.org/wiki/Peano_axioms)
+
 #### Zero Case
 
 ``` java
