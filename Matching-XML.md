@@ -8,6 +8,7 @@ In parallel works have done based on XML document management using Pattern Match
 ### Case classes for XML matching
 
 Contents ::=
+
 1. `Tag(`Name`,` Contents`)` 
 2.`Text(`String`)`
 3. `Seq(`Contents`)`
