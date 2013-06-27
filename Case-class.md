@@ -36,7 +36,7 @@ public class Zero implements Case<Integer> {
 }
 ```
 
-#### Succ(?) Case
+#### Succ(_) Case
 
 ``` java
 public class Succ implements Case<Integer> {
