@@ -9,7 +9,7 @@ Then a simple function able to check when a list is empty can be proposed.
 <pre>
   final Matcher&lt;List&lt;Object>, Boolean> isEmpty = Matcher.create();
 
-  isEmpty.caseOf(Empty()).then.value(true);
+  isEmpty.caseOf(Empty).then.value(true);
   isEmpty.caseOf(_).then.value(false);
 
   isEmpty.match(Arrays.&lt;Object>asList());            // == true
@@ -24,7 +24,7 @@ able to add all integers in a given list.
 <pre>
   final Matcher&lt;List&lt;Integer>, Boolean> addAll = Matcher.create();
 
-  addAll.caseOf(Empty()).then.value(0);
+  addAll.caseOf(Empty).then.value(0);
   addAll.caseOf(Cons(var,var)).then.function(
         new Function2&lt;Integer, List&lt;Integer>, Integer>() {
             public Integer apply(Integer i, List&lt;Integer> l) {
