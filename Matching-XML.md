@@ -7,11 +7,11 @@ In parallel works have done based on XML document management using regular types
 
 ### Case classes for XML matching
 
-Xml contents can be:
+An Xml content can be:
 
-* `Tag(`Name`,` Contents`)` 
+* `Tag(`Name`,` Xml content `)` 
 * `Text(`String`)`
-* `Seq(`Contents`)`
-* `Opt(`Contents`)`
-* `Rep(`Contents`)`
-* `OptRep(`Contents`)`
+* `Seq(` Xml content `)`
+* `Opt(` Xml content `)`
+* `Rep(` Xml content `)`
+* `OptRep(` Xml content `)`
