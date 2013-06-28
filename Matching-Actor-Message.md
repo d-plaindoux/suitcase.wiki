@@ -1,4 +1,6 @@
-/!\ Page in constructor
+In Akka the pattern matching is mainly used when messages received by an actor must be 
+managed or routed or something else. In Scala this is naturally proposed by case classes
+but in Java there is no specific solution except `instanceof` or equals. 
 
 ``` java
 import akka.actor.UntypedActor;
