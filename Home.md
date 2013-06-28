@@ -8,10 +8,10 @@ intuitive mechanism filtering objects using their values i.e. attributes.
 For this purpose a simple pattern matching inspired by Scala [extractor object](http://www.scala-lang.org/node/112) has been designed.
 
 In this document we cover problematic linked to structural decomposition like:
-* [Type checking and object equality](./Basic-Matching),
-* [List decomposition](./Matching-List),
-* [Case class design](./Case-class) and
-* [Matching XML](./Matching-XML).
+* [Type checking and object equality](./wiki/Basic-Matching),
+* [List decomposition](./wiki/Matching-List),
+* [Case class design](./wiki/Case-class) and
+* [Matching XML](./wiki/Matching-XML).
 
 Using this mechanism [Akka actors receiver](./Matching-Actor-Message) can be done easily for Java implementation of course since Scala
 already provides case class paradigm in the language.
