@@ -13,5 +13,5 @@ In this document we cover problematic linked to structural decomposition like:
 * [Case class design](./Case-class) and
 * [Matching XML](./Matching-XML).
 
-Using this mechanism [Akka actors receiver](./Akka-receiver) can be done easily for Java implementation of course since Scala
+Using this mechanism [Akka actors receiver](./Matching-Actor-Message) can be done easily for Java implementation of course since Scala
 already provides case class paradigm in the language.
