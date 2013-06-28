@@ -26,15 +26,15 @@ more complex structure like regular expressions. In the next example each senten
 and ending with <tt>!</tt> are matched returning <tt>true</tt>. Any other sentences are not matched and then the
 result is <tt>false</tt>.
 
-<pre>
-  final Matcher&lt;String, Boolean> typeCase = Matcher.create();
+``` java
+  final Matcher<String, Boolean> typeCase = Matcher.create();
 
   typeCase.caseOf(Regex("Hello,.*!")).then.value(true);
   typeCase.caseOf(_).then.value(false);
 
   typeCase.match("Hello, World!);   // == true
   typeCase.match("Bob, Hello");     // == false
-</pre>
+```
 
 ### Matching and Typing
 
