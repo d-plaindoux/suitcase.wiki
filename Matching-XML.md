@@ -7,11 +7,11 @@ In parallel works have done based on XML document management using regular types
 
 ### Case classes for XML matching
 
-An Xml content can be:
+An **Xml Case** can be:
 
-* `Tag(`Name`,` Xml content `)` 
-* `Text(`String`)`
-* `Seq(` Xml content `)`
-* `Opt(` Xml content `)`
-* `Rep(` Xml content `)`
-* `OptRep(` Xml content `)`
+* `Tag(` String Case `,` **XmlCase**, ... `)` 
+* `Text(` String Case `)`
+* `Seq(` **Xml Case**, ... `)`
+* `Opt(` **Xml Case**, ... `)`
+* `Rep(` **Xml Case**, ... `)`
+* `OptRep(` **Xml Case**, ... `)`
