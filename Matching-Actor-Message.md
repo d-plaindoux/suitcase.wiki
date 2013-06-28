@@ -7,9 +7,9 @@ import akka.actor.UntypedActor;
 import akka.event.Logging;
 import akka.event.LoggingAdapter;
 
-import org.smallibs.suitcase.matching.Matcher;
-import org.smallibs.suitcase.utils.Function;
-import org.smallibs.suitcase.utils.Function0;
+import smallibs.suitcase.matching.Matcher;
+import smallibs.suitcase.utils.Function;
+import smallibs.suitcase.utils.Function0;
  
 public class MyActor extends UntypedActor {
   public void onReceive(Object message) throws Exception {
