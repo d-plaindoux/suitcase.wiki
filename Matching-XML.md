@@ -15,3 +15,5 @@ Xml pattern matching can expressed by a set of case classes. For instance a **Xm
 * `Opt(` **Xml Case**, ... `)`
 * `Rep(` **Xml Case**, ... `)`
 * `OptRep(` **Xml Case**, ... `)`
+
+** IN PROGRESS **
