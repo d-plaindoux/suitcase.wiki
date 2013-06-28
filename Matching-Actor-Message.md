@@ -11,14 +11,12 @@ import org.smallibs.suitcase.matching.Matcher;
 import org.smallibs.suitcase.utils.Function;
 import org.smallibs.suitcase.utils.Function0;
  
-public class MyUntypedActor extends UntypedActor {
-  LoggingAdapter log = Logging.getLogger(getContext().system(), this);
- 
+public class MyActor extends UntypedActor {
   public void onReceive(Object message) throws Exception {
     Matcher<String,Void>.create().
       caseOf(String.class).then.function(new Function<String,Void> {
         public void apply(String message) {
-          log.info("Received String message: {}", message);
+          // Do something with the message
         }
       }).
       caseOf(_).then.function(new Function0<Void> {
