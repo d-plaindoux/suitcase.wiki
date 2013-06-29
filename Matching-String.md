@@ -8,11 +8,11 @@ In the next example this value must be <tt>Hello, World!"</tt>
 ``` java
   final Matcher<String, Boolean> stringCase = Matcher.create();
 
-  typeCase.caseOf("Hello, World!").then.value(true);
-  typeCase.caseOf(_).then.value(false);
+  stringCase.caseOf("Hello, World!").then.value(true);
+  stringCase.caseOf(_).then.value(false);
 
-  typeCase.match("Hello, World!");   // == true
-  typeCase.match("Bob, Hello");     // == false
+  stringCase.match("Hello, World!");   // == true
+  stringCase.match("Bob, Hello");     // == false
 ```
 
 Such predicate is pointless since Java provides basic and efficient code for string comparison.
@@ -26,12 +26,11 @@ and ending with <tt>!</tt> are matched returning <tt>true</tt>. Any other senten
 result is <tt>false</tt>.
 
 ``` java
-  final Matcher<String, Boolean> typeCase = Matcher.create();
+  final Matcher<String, Boolean> regexpCase = Matcher.create();
 
-  typeCase.caseOf(Regex("Hello, .*!")).then.value(true);
-  typeCase.caseOf(_).then.value(false);
+  regexpCase.caseOf(Regex("Hello, .*!")).then.value(true);
+  regexpCase.caseOf(_).then.value(false);
 
-  typeCase.match("Hello, World!");   // == true
-  typeCase.match("Bob, Hello");     // == false
+  regexpCase.match("Hello, World!");   // == true
+  regexpCase.match("Bob, Hello");     // == false
 ```
-
