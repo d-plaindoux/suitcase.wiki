@@ -15,6 +15,8 @@ In the next example this value must be <tt>Hello, World!"</tt>
   typeCase.match("Bob, Hello");     // == false
 ```
 
+Such predicate is pointless since Java provides basic and efficient code for string comparison.
+This comparison can be a little bit more complex if we want to perform some string pattern matching.
 
 ### Matching using Regular Expressions
 
