@@ -28,9 +28,10 @@ result is <tt>false</tt>.
 ``` java
   final Matcher<String, Boolean> typeCase = Matcher.create();
 
-  typeCase.caseOf(Regex("Hello,.*!")).then.value(true);
+  typeCase.caseOf(Regex("Hello, .*!")).then.value(true);
   typeCase.caseOf(_).then.value(false);
 
   typeCase.match("Hello, World!");   // == true
   typeCase.match("Bob, Hello");     // == false
 ```
+
