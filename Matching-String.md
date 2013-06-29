@@ -34,3 +34,6 @@ result is <tt>false</tt>.
   regexpCase.match("Hello, World!");   // == true
   regexpCase.match("Bob, Hello");     // == false
 ```
+
+One important feature with regular expression is the capability to retrieve string fragment matched by 
+groups. 
