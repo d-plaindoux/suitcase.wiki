@@ -8,7 +8,7 @@ The object decomposition capability is given by a class implementing the followi
 
 ``` java
 public interface Case<T> {
-    Option<List<Object>> unapply(T t);
+    Option<MatchResult> unapply(T t);
 }
 ```
 
