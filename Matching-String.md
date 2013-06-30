@@ -40,6 +40,6 @@ groups. This is done using the variable binding proposed by the pattern matching
 
 ``` java
   ...
-  regexpCase.caseOf(var.of(Regex("Hello, .*!"))).then.function((List<String> s) -> true);
+  regexpCase.caseOf(var.of(Regex("Hello, (.*)!"))).then.function((List<String> s) -> s.get(1).equals("World");
   ...
 ```
