@@ -50,6 +50,7 @@ public class Succ implements Case<Integer> {
             final Option<MatchResult> result = this.value.unapply(value - 1);
             if (!result.isNone()) {
                 return new MatchResult(value).with(result.value());
+            }
         }
 
         return new Option.None<>();
