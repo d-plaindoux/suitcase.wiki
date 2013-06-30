@@ -26,9 +26,9 @@ integer in [the model of Peano axioms](http://en.wikipedia.org/wiki/Peano_axioms
 
 ``` java
 public class Zero implements Case<Integer> {
-    public Option<List<Object>> unapply(Integer value) {
+    public Option<MatchResult> unapply(Integer value) {
         if (value == 0) {
-            return new Option.Some<>(Arrays.asList());
+            return new Option.Some<>(new MatchResult(value));
         } else {
             return new Option.None<>();
         }
@@ -44,7 +44,7 @@ public class Succ implements Case<Integer> {
     public Succ(Object o1) {
         this.value = Cases.fromObject(o1);
     }
-    public Option<List<Object>> unapply(Integer value) {
+    public Option<MatchResult> unapply(Integer value) {
         if (value > 0) {
             return this.value.unapply(value - 1); // Unapply inner case
         } else {
