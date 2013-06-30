@@ -15,7 +15,8 @@ public interface Case<T> {
 The generic type <tt>T</tt> is the datatype which may be decomposed by the implementation.
 The decomposition is done calling the <tt>unapply</tt> method which may returns a list
 of data captured by the pattern matching process. The <tt>Option</tt> result may denotes the success of 
-the extractor or not.
+the extractor or not. When it's a success the value is a `MatchResult` witch provides cumulated variable
+bindgins and the object matched.
 
 ### Natural integer denoted by Peano axioms
 
