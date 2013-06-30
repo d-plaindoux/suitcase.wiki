@@ -36,7 +36,8 @@ result is <tt>false</tt>.
 ```
 
 One important feature with regular expression is the capability to retrieve string fragment matched by 
-groups. This is done using the variable binding proposed by the pattern matching.
+groups. This is done using the variable binding proposed by the pattern matching and groups in the 
+regular expression.
 
 ``` java
   ...
