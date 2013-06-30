@@ -20,10 +20,7 @@ This comparison can be a little bit more complex if we want to perform some stri
 
 ### Matching using Regular Expressions
 
-Indeed a string can be matched using inherited equality predicate but the selection can also be performed using
-more complex structure like regular expressions. In the next example each sentence starting with <tt>Hello,</tt>
-and ending with <tt>!</tt> are matched returning <tt>true</tt>. Any other sentences are not matched and then the
-result is <tt>false</tt>.
+Indeed a string can be matched using inherited equality predicate but the selection can also be performed using more complex structure like regular expressions. In the next example each sentence starting with <tt>Hello,</tt> and ending with <tt>!</tt> are matched and returns <tt>true</tt>. Any other sentences are not matched and then the result is <tt>false</tt>.
 
 ``` java
   final Matcher<String, Boolean> regexpCase = Matcher.create();
