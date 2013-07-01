@@ -7,13 +7,15 @@ In parallel works have done based on XML document management using regular types
 
 ### Case classes for XML matching
 
-Xml pattern matching can expressed by a set of case classes. For instance a **Xml Case** can be:
+Xml pattern matching can expressed by a set of case classes. 
 
-* `Tag(` String Case `,` **XmlCase**, ... `)` 
-* `Text(` String Case `)`
-* `Seq(` **Xml Case**, ... `)`
-* `Opt(` **Xml Case**, ... `)`
-* `Rep(` **Xml Case**, ... `)`
-* `OptRep(` **Xml Case**, ... `)`
+``` 
+XmlCase ::=
+ Tag( StringCase , XmlCase... )
+ Text( StringCase )
+ Seq( XmlCase... )
+ Opt( XmlCase... `)`
+ Rep( XmlCase... )
+ OptRep( XmlCase... )
+```
 
-**IN PROGRESS**
