@@ -117,9 +117,9 @@ public int add(int left, int right) {
 public int isEven(int value) {
     final Matcher<Integer,Boolean> isEven = Matcher.create();
 
-    isEven.caseOf(Zero).then.value(true).
-           caseOf(Succ(Succ(var))).then.function((Integer var) -> isEven.match(var)).
-           caseOf(Succ(_)).then.value(false);
+    isEven.caseOf(Zero).then.value(true);
+    isEven.caseOf(Succ(Succ(var))).then.function((Integer var) -> isEven.match(var));
+    isEven.caseOf(Succ(_)).then.value(false);
 
     return isEven.match(value);
 }
