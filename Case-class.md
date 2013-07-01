@@ -115,10 +115,12 @@ public int add(int left, int right) {
 
 ``` java
 public int isEven(int value) {
-    return Matcher.<Integer,Boolen>create().
-               caseOf(Zero).then.value(true).
-               caseOf(Succ(Succ(var))).then.function((Integer var) -> isEven(var)).
-               caseOf(Succ(_)).then.value(false).
-               match(value);
+    final Matcher<Integer,Boolean> isEven = Matcher.create();
+
+    isEven.caseOf(Zero).then.value(true).
+           caseOf(Succ(Succ(var))).then.function((Integer var) -> isEven.match(var)).
+           caseOf(Succ(_)).then.value(false);
+
+    return isEven.match(value);
 }
 ```
