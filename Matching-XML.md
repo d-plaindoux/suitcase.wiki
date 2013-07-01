@@ -10,11 +10,11 @@ In parallel works have done based on XML document management using regular types
 Xml pattern matching can expressed by a set of case classes. 
 
 ``` 
-XmlCase ::=
+**XmlCase** ::=
  Tag( StringCase , XmlCase... )
  Text( StringCase )
  Seq( XmlCase... )
- Opt( XmlCase... `)`
+ Opt( XmlCase... )
  Rep( XmlCase... )
  OptRep( XmlCase... )
 ```
