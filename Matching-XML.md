@@ -22,8 +22,9 @@ XmlCase ::=
 
 ### Full example using Xml Pattern Matching
 
-``` java
+The following example compute the number of characters which is contained in a XML document.
 
+``` java
 final Matcher<XmlTerm, Integer> numberOfChars =
             Matcher.<XmlTerm, Integer>create().
             caseOf(Text(var)).then.function(
