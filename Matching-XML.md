@@ -25,25 +25,25 @@ XmlCase ::=
 The following example compute the number of characters which is contained in a XML document.
 
 ``` java
-final Matcher<XmlTerm, Integer> numberOfChars =
-            Matcher.<XmlTerm, Integer>create().
-            caseOf(Text(var)).then.function(
+final Matcher<XmlTerm, Integer> numberOfChars = Matcher.<>create();
+
+numberOfChars.caseOf(Text(var)).then.function(
                     new Function<String, Integer>() {
                         public Integer apply(String o) {
                             return o.length();
                         }
-                    }).
-            caseOf(Tag(_, var.of(OptRep(_)))).then.function(
+                    });
+numberOfChars.caseOf(Tag(_, var.of(OptRep(_)))).then.function(
                     new Function<XmlTerm, Integer>() {
                         public Integer apply(XmlTerm o) {
                             return numberOfChars.match(o);
                         }
-                    }).
-            caseOf(Seq(var, var.of(Rep(_)))).then.function(
+                    });
+numberOfChars.caseOf(Seq(var, var.of(Rep(_)))).then.function(
                     new Function2<XmlTerm, XmlTerm, Integer>() {
                         public Integer apply(XmlTerm o1, XmlTerm o2) {
                             return numberOfChars.match(o1) + numberOfChars.match(o2);
                         }
-                    }).
-            caseOf(Empty).then.value(0);
+                    });
+numberOfChars.caseOf(Empty).then.value(0);
 ```
