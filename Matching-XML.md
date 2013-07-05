@@ -22,30 +22,15 @@ XmlCase ::=
 The following example compute the number of characters which is contained in a XML document.
 
 ``` java
-final Matcher<XmlTerm, Integer> numberOfChars = Matcher.<>create();
+final Matcher<XmlTerm, Integer> nbChars = Matcher.<>create();
 
-numberOfChars.
+nbChars.
     // #PCDATA
-    caseOf( Text(var) ).then.function(
-                    new Function<String, Integer>() {
-                        public Integer apply(String o) {
-                            return o.length();
-                        }
-                    }).
+    caseOf( Text(var) ).then.function( (String o) -> o.length() ).
     // <?> _* </?>
-    caseOf( Tag(_, var.of(OptRep(_))) ).then.function(
-                    new Function<XmlTerm, Integer>() {
-                        public Integer apply(XmlTerm o) {
-                            return numberOfChars.match(o);
-                        }
-                    }).
+    caseOf( Tag(_, var.of(OptRep(_))) ).then.function( (XmlTerm o) -> nbChars.match(o) ).
     // _ _+
-    caseOf( Seq(var, var.of(Rep(_))) ).then.function(
-                    new Function2<XmlTerm, XmlTerm, Integer>() {
-                        public Integer apply(XmlTerm o1, XmlTerm o2) {
-                            return numberOfChars.match(o1) + numberOfChars.match(o2);
-                        }
-                    }).
+    caseOf( Seq(var, var.of(Rep(_))) ).then.function( (XmlTerm o1, XmlTerm o2) -> nbChars.match(o1) + nbChars.match(o2) ).
     // EMPTY
     caseOf( Empty ).then.value(0);
 
@@ -56,5 +41,5 @@ try (InputStream resourceAsStream = XmlMatcherTest.class.getResourceAsStream(fil
     document = builder.parse(resourceAsStream);
 }
 
-numberOfChars.match(Dom.toXmlTerm(document.getDocumentElement()));
+nbChars.match(Dom.toXmlTerm(document.getDocumentElement()));
 ```
