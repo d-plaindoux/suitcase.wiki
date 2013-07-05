@@ -37,7 +37,7 @@ nbChars.
 final DocumentBuilder builder = DocumentBuilderFactory.newInstance().newDocumentBuilder();
 final Document document;
 
-try (InputStream resourceAsStream = XmlMatcherTest.class.getResourceAsStream(file)) {
+try (InputStream resourceAsStream = new FileInputStream(xmlFile)) {
     document = builder.parse(resourceAsStream);
 }
 
