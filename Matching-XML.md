@@ -43,4 +43,14 @@ numberOfChars.caseOf(Seq(var, var.of(Rep(_)))).then.function(
                         }
                     });
 numberOfChars.caseOf(Empty).then.value(0);
+
+final DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+final DocumentBuilder builder = factory.newDocumentBuilder();
+final Document document;
+
+try (InputStream resourceAsStream = XmlMatcherTest.class.getResourceAsStream(file)) {
+    document = builder.parse(resourceAsStream);
+}
+
+numberOfChars.Dom.toXmlTerm(document.getDocumentElement());
 ```
