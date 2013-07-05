@@ -24,25 +24,26 @@ The following example compute the number of characters which is contained in a X
 ``` java
 final Matcher<XmlTerm, Integer> numberOfChars = Matcher.<>create();
 
-numberOfChars.caseOf(Text(var)).then.function(
+numberOfChars.
+    caseOf(Text(var)).then.function(
                     new Function<String, Integer>() {
                         public Integer apply(String o) {
                             return o.length();
                         }
-                    });
-numberOfChars.caseOf(Tag(_, var.of(OptRep(_)))).then.function(
+                    }).
+    caseOf(Tag(_, var.of(OptRep(_)))).then.function(
                     new Function<XmlTerm, Integer>() {
                         public Integer apply(XmlTerm o) {
                             return numberOfChars.match(o);
                         }
-                    });
-numberOfChars.caseOf(Seq(var, var.of(Rep(_)))).then.function(
+                    }).
+    caseOf(Seq(var, var.of(Rep(_)))).then.function(
                     new Function2<XmlTerm, XmlTerm, Integer>() {
                         public Integer apply(XmlTerm o1, XmlTerm o2) {
                             return numberOfChars.match(o1) + numberOfChars.match(o2);
                         }
-                    });
-numberOfChars.caseOf(Empty).then.value(0);
+                    }).
+    caseOf(Empty).then.value(0);
 
 final DocumentBuilder builder = DocumentBuilderFactory.newInstance().newDocumentBuilder();
 final Document document;
@@ -51,5 +52,5 @@ try (InputStream resourceAsStream = XmlMatcherTest.class.getResourceAsStream(fil
     document = builder.parse(resourceAsStream);
 }
 
-numberOfChars.Dom.toXmlTerm(document.getDocumentElement());
+numberOfChars.match(Dom.toXmlTerm(document.getDocumentElement()));
 ```
