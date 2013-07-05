@@ -22,7 +22,7 @@ XmlCase ::=
 The following example compute the number of characters which is contained in an XML document. For this purpose  matching is first done for atomic term like text and tags and the two last case propose the structural decomposition for the term sequence. All function are written using Java 8 lambda.
 
 ``` java
-final Matcher<XmlTerm, Integer> nbChars = Matcher.<>create();
+final Matcher<XmlTerm, Integer> nbChars = Matcher.create();
 
 nbChars.
     // #PCDATA
