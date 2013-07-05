@@ -94,20 +94,9 @@ The following examples are given using Java 8 lambda expressions.
 
 public boolean isZero(int value) {
     return Matcher.<Integer,Boolean>create().
-               caseOf(Zero).then.value(true).
-               caseOf(_).then.value(false).
+               caseOf( Zero ).then.value( true ).
+               caseOf( _ ).then.value( false).
                match(value);
-}
-```
-
-#### Adding integers
-
-``` java
-public int add(int left, int right) {
-    return Matcher.<Integer,Integer>create().
-               caseOf(Zero).then.value(right).
-               caseOf(Succ(var)).then.function((Integer var) -> 1 + add(var,right)).
-               match(left);
 }
 ```
 
@@ -115,11 +104,10 @@ public int add(int left, int right) {
 
 ``` java
 public int isEven(int value) {
-    final Matcher<Integer,Boolean> isEven = Matcher.create();
-
-    isEven.caseOf(Zero).then.value(true);
-    isEven.caseOf(Succ(Succ(var))).then.function((Integer var) -> isEven.match(var));
-    isEven.caseOf(Succ(_)).then.value(false);
+    return Matcher.<Integer,Boolean>create().
+               caseOf( Zero ).then.value( true );
+               caseOf( Succ(Succ(var)) ).then.function( (Integer var) -> isEven.match(var) );
+               caseOf( _ ).then.value( false );
 
     return isEven.match(value);
 }
