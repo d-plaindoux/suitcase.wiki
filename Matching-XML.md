@@ -32,7 +32,7 @@ nbChars.
     // _ _+
     caseOf( Seq(var, var.of(Rep(_))) ).then.function( (XmlTerm o1, XmlTerm o2) -> nbChars.match(o1) + nbChars.match(o2) ).
     // EMPTY
-    caseOf( Empty ).then.value(0);
+    caseOf( Empty ).then.value( 0 );
 
 final DocumentBuilder builder = DocumentBuilderFactory.newInstance().newDocumentBuilder();
 final Document document;
