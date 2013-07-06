@@ -90,8 +90,6 @@ The following examples are given using Java 8 lambda expressions.
 #### Checking integers
 
 ``` java
-// Peano static import ...
-
 public boolean isZero(int value) {
     return Matcher.<Integer,Boolean>create().
                caseOf( Zero ).then.value( true ).
