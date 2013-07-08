@@ -3,7 +3,8 @@ In this document we cover problematic linked to structural decomposition like:
 * [Matching string and Regular expressions](./wiki/Matching-String)
 * [Defining and using variables](./wiki/Matching-And-Variables)
 * [List decomposition](./wiki/Matching-List),
-* [Matching XML](./wiki/Matching-XML).
+* [Matching XML](./wiki/Matching-XML) or
+* [Matching Bean](./wiki/Matching-Bean).
 
 A description explaining how case class is designed is given in the [Case class design](./wiki/Case-class).
 
