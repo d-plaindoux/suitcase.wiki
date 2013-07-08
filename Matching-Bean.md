@@ -6,5 +6,5 @@ final Matcher<Object, byte[]> matcher = Matcher.create();
 matcher.caseOf( Bean(Att("bytes", var)) ).then.value( (byte[] b) -> b );
 matcher.caseOf( _ ).then.value(false);
 
-matcher.match("Hello, World!")
+matcher.match("Hello, World!"); // == 13
 ```
