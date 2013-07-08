@@ -16,7 +16,7 @@ isEmpty.match(Arrays.&lt;Object>asList());            // == true
 isEmpty.match(Arrays.&lt;Object>asList(1));           // == false
 ```
 
-### Recursive Lists Matcher
+### Recursive List Matcher
 
 It's also possible to capture list elements like the head and the tail. For instance we can propose a matcher
 able to add all integers in a given list.
