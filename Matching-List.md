@@ -2,9 +2,9 @@ The pattern system is open and accept ad-hoc cases. For instance for the `Lists`
 * `Empty` for the empty list and
 * `Cons(?,?)` for lists containing at least one element.
 
-### Matching empty list
+### Matching Empty list
 
-Then a simple function able to check when a list is empty can be proposed.
+Then a simple function able to check when a list is empty can be proposed using `Empty` case.
 
 ``` java
 final Matcher<List<Object>, Boolean> isEmpty = Matcher.create();
