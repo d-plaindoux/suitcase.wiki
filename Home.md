@@ -4,7 +4,7 @@ In this document we cover problematic linked to structural decomposition like:
 * [Defining and using variables](./wiki/Matching-And-Variables)
 * [List decomposition](./wiki/Matching-List),
 * [Matching XML](./wiki/Matching-XML) or
-* [Matching Object](./wiki/Matching-Bean).
+* [Matching Object](./wiki/Matching-Object).
 
 A description explaining how case class is designed is given in the [Case class design](./wiki/Case-class).
 
