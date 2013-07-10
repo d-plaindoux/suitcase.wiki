@@ -12,8 +12,8 @@ final Matcher<List<Object>, Boolean> isEmpty = Matcher.create();
 isEmpty.caseOf(Empty).then.value(true);
 isEmpty.caseOf(_).then.value(false);
 
-isEmpty.match(Arrays.&lt;Object>asList());            // == true
-isEmpty.match(Arrays.&lt;Object>asList(1));           // == false
+isEmpty.match(Arrays.<Object>asList());            // == true
+isEmpty.match(Arrays.<Object>asList(1));           // == false
 ```
 
 ### Recursive List Matcher
@@ -27,8 +27,8 @@ final Matcher<List<Integer>, Boolean> addAll = Matcher.create();
 addAll.caseOf(Empty).then.value(0);
 addAll.caseOf(Cons(var,var)).then.function( (Integer i, List<Integer> l) -> i + allAdd.match(l) );
 
-addAll.match(Arrays.&lt;Integer>asList());          // == 0
-addAll.match(Arrays.&lt;Integer>asList(1,2,3,4,5)); // == 15
+addAll.match(Arrays.<Integer>asList());          // == 0
+addAll.match(Arrays.<Integer>asList(1,2,3,4,5)); // == 15
 ```
 
 Of course such approach is not efficient for one reason: a stack overflow can occurs if the list contains
