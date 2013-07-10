@@ -19,7 +19,11 @@ bytesMatcher.match("Hello, World!"); // == 13
 ``` java
 class Buffer {
   private final byte[] bytes;
-  ...
+
+  public Buffer(byte[] bytes) {
+    this.bytes = bytes;
+  }
+
   public byte[] getBytes() {
     return this.bytes;
   }
