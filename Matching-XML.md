@@ -9,12 +9,18 @@ a tag, a text, a sequence of xml case, an optional xml case, repeatable xml case
 
 ``` 
 XmlCase ::=
- Tag( StringCase , XmlCase... )
+ Tag( StringCase , XmlAtt..., XmlCase... )
  Text( StringCase )
  Seq( XmlCase... )
  Opt( XmlCase... )
  Rep( XmlCase... )
  OptRep( XmlCase... )
+ var.of( XmlCase )
+ _
+
+XmlAtt ::=
+ Att( StringCase, StringCase )
+ var.of( XmlAtt )
 ```
 
 ### Full example using Xml Pattern Matching
