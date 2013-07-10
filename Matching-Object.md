@@ -27,7 +27,7 @@ class Buffer {
 ```
 
 ``` java
-bytesMatcher.match(new Buffer(new byte{'h','e','l','l','o'); // == 5
+bytesMatcher.match(new Buffer(new byte[]{'h','e','l','l','o'}); // == 5
 ```
 
  
