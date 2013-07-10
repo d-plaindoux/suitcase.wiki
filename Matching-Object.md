@@ -30,6 +30,8 @@ class Buffer {
 }
 ```
 
+The previous matcher can be applied to `Buffer` objects and `bytes` is also recognized and captured during the pattern matching stage.
+
 ``` java
 bytesMatcher.match(new Buffer(new byte[]{'h','e','l','l','o'}); // == 5
 ```
