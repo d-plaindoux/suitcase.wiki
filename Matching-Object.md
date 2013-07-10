@@ -6,10 +6,28 @@ proceed checking fields first and methods if nothing matches.
 The following example matches the string object using `String#getBytes()` accessor. This method is viewed as a simple  attribute getter.
 
 ``` java
-final Matcher<Object, Integer> matcher = Matcher.create();
+final Matcher<Object, Integer> bytesMatcher = Matcher.create();
 
-matcher.caseOf( Obj(Att("bytes", var)) ).then.value( (byte[] b) -> b.length );
-matcher.caseOf( _ ).then.value(0);
+bytesMatcher.caseOf( Obj(Att("bytes", var)) ).then.value( (byte[] b) -> b.length );
+bytesMatcher.caseOf( _ ).then.value(0);
 
-matcher.match("Hello, World!"); // == 13
+bytesMatcher.match("Hello, World!"); // == 13
 ```
+
+### Extracting values from bean objects
+
+``` java
+class Buffer {
+  private final byte[] bytes;
+  ...
+  public byte[] getBytes() {
+    return this.bytes;
+  }
+}
+```
+
+``` java
+bytesMatcher.match(new Buffer(new byte{'h','e','l','l','o'); // == 5
+```
+
+ 
