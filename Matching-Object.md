@@ -1,4 +1,4 @@
-Theses cases match object based on their attributes definition and value. For this purpose this matching
+Theses cases match object based on attributes definition and value. For this purpose this matching
 proceed checking fields first and methods if nothing matches.
 
 ### Extracting values from core values
