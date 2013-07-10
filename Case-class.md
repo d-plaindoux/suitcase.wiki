@@ -102,10 +102,11 @@ public boolean isZero(int value) {
 
 ``` java
 public int isEven(int value) {
-    return Matcher.<Integer,Boolean>create().
-               caseOf( Zero ).then.value( true );
-               caseOf( Succ(Succ(var)) ).then.function( (Integer var) -> isEven.match(var) );
-               caseOf( _ ).then.value( false );
+    final Matcher<Integer,Boolean> isEven = Matcher.create();
+
+    isEven.caseOf( Zero ).then.value( true );
+           caseOf( Succ(Succ(var)) ).then.function( (Integer i) -> isEven.match(i) );
+           caseOf( _ ).then.value( false );
 
     return isEven.match(value);
 }
