@@ -20,7 +20,7 @@ bytesMatcher.match("Hello, World!"); // == 13
 class Buffer {
   private final byte[] bytes;
 
-  public Buffer(byte[] bytes) {
+  public Buffer(byte... bytes) {
     this.bytes = bytes;
   }
 
@@ -33,7 +33,7 @@ class Buffer {
 The previous matcher can be applied to `Buffer` objects and `bytes` is also recognized and captured during the pattern matching stage.
 
 ``` java
-bytesMatcher.match(new Buffer(new byte[]{'h','e','l','l','o'}); // == 5
+bytesMatcher.match(new Buffer('h','e','l','l','o'); // == 5
 ```
 
  
