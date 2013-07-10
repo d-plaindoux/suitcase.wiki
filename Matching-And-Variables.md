@@ -10,7 +10,7 @@ The variable capture is done using `var` predefined term (in `Cases` module).
 ``` java
 final Matcher<String,Integer> sizeOfString = Matcher.create();
 
-sizeOfString.caseOf(var).then.function( (String s) -> s.size() );
+sizeOfString.caseOf( var ).then.function( (String s) -> s.size() );
 ```
 
 ### Capture objects with given pattern
@@ -20,8 +20,8 @@ In the second example a variable is linked to a case pattern which must be verif
 ``` java
 final Matcher<Object, String> typeCase = Matcher.create();
 
-typeCase.caseOf(var.of(Integer.class)).then.function((Integer i) -> String.valueOf(i));
-typeCase.caseOf(var.of(String.class)).then.function((String s) -> s);
+typeCase.caseOf( var.of(Integer.class) ).then.function( (Integer i) -> String.valueOf(i) );
+typeCase.caseOf( var.of(String.class) ).then.function( (String s) -> s );
 
 typeCase.match(0);       // == "0"
 typeCase.match("Hello"); // == "Hello"
