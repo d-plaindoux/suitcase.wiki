@@ -11,6 +11,8 @@ The variable capture is done using `var` predefined term (in `Cases` module).
 final Matcher<String,Integer> sizeOfString = Matcher.create();
 
 sizeOfString.caseOf( var ).then.function( (String s) -> s.size() );
+
+sizeOfString.match("Hello"); // == 5
 ```
 
 ### Capture objects with given pattern
