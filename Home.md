@@ -1,7 +1,7 @@
 In this document we cover problematic linked to structural decomposition like:
 * [Type checking and object equality](./wiki/Basic-Matching),
-* [Matching string and Regular expressions](./wiki/Matching-String)
 * [Defining and using variables](./wiki/Matching-And-Variables)
+* [Matching string and Regular expressions](./wiki/Matching-String)
 * [List decomposition](./wiki/Matching-List),
 * [Matching XML](./wiki/Matching-XML) or
 * [Matching Object](./wiki/Matching-Object).
