@@ -23,7 +23,7 @@ XmlAtt ::=
  var.of( XmlAtt )
 ```
 
-### Full example using Xml Pattern Matching
+### Example using Xml Pattern Matching
 
 The following example compute the number of characters which is contained in an XML document. For this purpose  matching is first done for atomic terms like text and tags and the two last cases propose the structural decomposition for the term sequence. For conciseness all functions are written using Java 8 lambda.
 
