@@ -3,7 +3,7 @@ proceed checking fields first and methods if nothing matches.
 
 ### Extracting values from core values
 
-The following example matches the content using `String#getBytes()` accessor. This method is viewed as a simple  attribute getter.
+The following example matches the string object using `String#getBytes()` accessor. This method is viewed as a simple  attribute getter.
 
 ``` java
 final Matcher<Object, Integer> matcher = Matcher.create();
