@@ -3,6 +3,7 @@ In this document we cover problematic linked to structural decomposition like:
 * [Defining and using variables](./wiki/Matching-And-Variables)
 * [Matching string and Regular expressions](./wiki/Matching-String)
 * [List decomposition](./wiki/Matching-List),
+* [Map decomposition](./wiki/Matching-Map),
 * [Matching XML](./wiki/Matching-XML) or
 * [Matching Object](./wiki/Matching-Object).
 
