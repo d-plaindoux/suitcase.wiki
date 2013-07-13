@@ -16,7 +16,7 @@ matcher.caseOf( _ ).then.value(-1);
 ``` java
 final Matcher<Map<String,Integer>, Integer> matcher = Matcher.create();
 
-matcher.match( Map( Entry(B",var), Entry("A",var)).then.function( (Integer vb,Integer va) -> va + vb );
+matcher.match( Map( Entry("B",var), Entry("A",var)).then.function( (Integer vb,Integer va) -> va + vb );
 matcher.caseOf(_).then.value(-1);
 ```
 
