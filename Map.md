@@ -7,7 +7,7 @@ The pattern system is open and accept ad-hoc cases. For instance for the `Maps` 
 ``` java
 final Matcher<Map<String,Integer>, Integer> matcher = Matcher.create();
 
-matcher.match( Entry("A",var) ).then.function( (Integer i) -> i );
+matcher.caseOf( Entry("A",var) ).then.function( (Integer i) -> i );
 matcher.caseOf( _ ).then.value(-1);
 ```
 
@@ -16,7 +16,7 @@ matcher.caseOf( _ ).then.value(-1);
 ``` java
 final Matcher<Map<String,Integer>, Integer> matcher = Matcher.create();
 
-matcher.match( Map(Entry("B",var), Entry("A",var)) ).then.function( (Integer vb, Integer va) -> va + vb );
+matcher.caseOf( Map(Entry("B",var), Entry("A",var)) ).then.function( (Integer vb, Integer va) -> va + vb );
 matcher.caseOf(_).then.value(-1);
 ```
 
