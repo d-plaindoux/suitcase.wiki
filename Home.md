@@ -7,7 +7,7 @@ In this document we cover problematic linked to structural decomposition like:
 * [Matching XML](./wiki/Matching-XML) or
 * [Matching Object](./wiki/Matching-Object).
 
-In addition matching can be done when [conditionals](./wiki/Conditional-Matching) are verified.
+In addition matching can be done with [conditionals](./wiki/Conditional-Matching). Then matching case can be specialized using predicates.
 
 A description explaining how case class is designed is given in the [Case class design](./wiki/Case-class).
 
