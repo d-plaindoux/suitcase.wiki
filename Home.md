@@ -7,6 +7,8 @@ In this document we cover problematic linked to structural decomposition like:
 * [Matching XML](./wiki/Matching-XML) or
 * [Matching Object](./wiki/Matching-Object).
 
+In addition matching can be done when [conditionals](./wiki/Conditional-Matching) are verified 
+
 A description explaining how case class is designed is given in the [Case class design](./wiki/Case-class).
 
 Using this mechanism [Akka actors receiver](./wiki/Matching-Actor-Message) can be done easily for Java implementation of course since Scala
