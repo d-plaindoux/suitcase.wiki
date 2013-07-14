@@ -1,3 +1,6 @@
+Matching cases can be specialized with given conditional or predicate. Then using this capability the case
+can be refined on captured data.
+
 ``` java
 final Matcher<Map<String, Integer>, Boolean> matcher = Matcher.create();
 
