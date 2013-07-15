@@ -29,6 +29,6 @@ Indeed case combination can be done easily since entry parameters are also cases
 ``` java
 final Matcher<Map<String,Integer>, Integer> matcher = Matcher.create();
 
-matcher.caseOf( Entry(var.of(Regex("B|A")),var)) ).then.function( (String n, Integer v) -> v );
+matcher.caseOf( Entry(var.of(Regex("B|A")),var)) ).then.function( (List<String> n, Integer v) -> v );
 matcher.caseOf(_).then.value(-1);
 ```
