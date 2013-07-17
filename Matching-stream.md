@@ -3,7 +3,7 @@
 Inspired by OCaml generic lexer and Scala parser.
 
 ``` java
-final Matcher<Stream, Boolean> main, value, object, array, members, member, values;
+final Matcher<Lexer.Stream, Boolean> main, value, object, array, members, member, values;
 
 main = parser(Matcher.create()),
 object = parser(Matcher.create()),
