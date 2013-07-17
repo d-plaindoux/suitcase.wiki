@@ -1,4 +1,4 @@
-<font color="red">**WORK IN PROGRESS**</font>
+### <font color="red">WORK IN PROGRESS**</font>
 
 Inspired by OCaml generic lexer and Scala parser.
 
