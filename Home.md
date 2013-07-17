@@ -13,4 +13,4 @@ A description explaining how case class is designed is given in the [Case class 
 
 Using this mechanism [Akka actors receiver](./wiki/Matching-Actor-Message) can be done easily for Java implementation of course since Scala already provides case class paradigm in the language.
 
-Finally a complex parser based on expression synthesis using tokens recognition can be done (in progress).
+Finally a complex [parser mechanism](./wiki/Matching-Stream) based on expression synthesis using tokens recognition can be done (in progress).
