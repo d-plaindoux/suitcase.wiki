@@ -1,6 +1,11 @@
 ### <font color="red">/!\ WORK IN PROGRESS</font>
 
-Inspired by OCaml generic lexer and Scala parser.
+Pattern matching coupled with a `lexer` can bring new approach dedicated term recognition. For
+instance in OCaml a `parser` is available thanks to ocamlp4 tool. Then writing parser can be 
+natural and directly accessible in the language itself. This features has also been defined
+in Scala using so-called Scala `Parsers`.
+
+Using SuitCase this can be achieved using dedicated stream token and parse cases.
 
 ``` java
 final Matcher<Lexer.Stream, Boolean> main, value, object, array, members, member, values;
