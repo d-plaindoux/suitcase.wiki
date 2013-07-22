@@ -1,13 +1,22 @@
-In this document we cover problematic linked to structural decomposition like:
+In this document we cover problematic linked to structural decomposition done using `Pattern Matching`.
+
+### Basic Cases, Capture and Conditional
+
 * [Type checking and object equality](./wiki/Basic-Matching),
 * [Defining and using variables](./wiki/Matching-And-Variables)
+
+In addition matching can be done with [conditionals](./wiki/Conditional-Matching). Then matching case can be specialized using predicates.
+
+### Matching core Java objects
+
 * [Matching string and Regular expressions](./wiki/Matching-String)
 * [List decomposition](./wiki/Matching-List),
 * [Map decomposition](./wiki/Matching-Map),
+
+### Complex cases for XML and POJOs
+
 * [Matching XML](./wiki/Matching-XML) or
 * [Matching Object](./wiki/Matching-Object).
-
-In addition matching can be done with [conditionals](./wiki/Conditional-Matching). Then matching case can be specialized using predicates.
 
 A description explaining how case class is designed is given in the [Case class design](./wiki/Case-class).
 
