@@ -26,6 +26,6 @@ A [Generic Parser mechanism](./wiki/Matching-Stream) based on expression synthes
 
 A description explaining how case class is designed is given in the [Case class design](./wiki/Case-class).
 
-#### Pattern Matching in action
+#### Pattern Matching in action: Akka event handler
 
 Using this mechanism [Akka actors receiver](./wiki/Matching-Actor-Message) can be done easily for Java implementation of course since Scala already provides case class paradigm in the language.
