@@ -2,14 +2,11 @@ Matching cases can be specialized with given conditional or predicate. Then usin
 can be refined on captured data.
 
 ``` java
-final Matcher<Map<String, Integer>, Boolean> matcher = Matcher.create();
+final Matcher<Integer, Boolean> even = Matcher.create();
 
-matcher.caseOf( Map(Entry("a", var), Entry("b", var)) ).when( (Integer v1, Integer v2) -> v1 == v2*2 ).then.value(true);
-matcher.caseOf( _ ).then.value(false);
+even.caseOf( Integer.class ).when( (Integer v1) -> v1 % 2 == 0 ).then.value(true);
+even.caseOf( _ ).then.value(false);
 
-final HashMap<String, Integer> map = new HashMap<>();
-map.put("a", 42);
-map.put("b", 84);
-
-matcher.match(map); // true
+matcher.match(12); // true
+matcher.match(5); // false
 ```
