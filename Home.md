@@ -18,8 +18,14 @@ In addition matching can be done with [conditionals](./wiki/Conditional-Matching
 * [Matching XML](./wiki/Matching-XML) or
 * [Matching Object](./wiki/Matching-Object).
 
+### Generic Lexer
+
+A [Generic Parser mechanism](./wiki/Matching-Stream) based on expression synthesis using tokens recognition can be done (in progress).
+
+### Ad-Hoc cases: Design on demand
+
 A description explaining how case class is designed is given in the [Case class design](./wiki/Case-class).
 
-Using this mechanism [Akka actors receiver](./wiki/Matching-Actor-Message) can be done easily for Java implementation of course since Scala already provides case class paradigm in the language.
+### Applied Pattern Matching 
 
-Finally a [Generic Parser mechanism](./wiki/Matching-Stream) based on expression synthesis using tokens recognition can be done (in progress).
+Using this mechanism [Akka actors receiver](./wiki/Matching-Actor-Message) can be done easily for Java implementation of course since Scala already provides case class paradigm in the language.
