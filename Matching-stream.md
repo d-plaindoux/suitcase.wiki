@@ -5,7 +5,7 @@ instance in OCaml a `parser` is available thanks to ocamlp4 tool. Then writing p
 natural and directly accessible in the language itself. This features has also been defined
 in Scala using so-called Scala `Parsers`.
 
-#### JSON Parser
+#### JSON Validator
 
 Using SuitCase this can be achieved using dedicated stream token and parse cases.
 
