@@ -18,7 +18,7 @@ In addition matching can be done with [conditionals](./wiki/Conditional-Matching
 * [Matching XML](./wiki/Matching-XML) or
 * [Matching Object](./wiki/Matching-Object).
 
-#### Generic Lexer
+#### [<font color="red">new</font>] Generic Lexer 
 
 A [Generic Parser mechanism](./wiki/Matching-Stream) based on expression synthesis using tokens recognition can be done (in progress).
 
