@@ -25,6 +25,4 @@ lexer.parse("42 Hello 'World'");
 // produces a stream  << Int(42), Ident("Hello"), String("World") >>
 ```
 
-### Parser
-
-### 
+### Parser <font color="red">In progress</font>
