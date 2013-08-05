@@ -22,10 +22,7 @@ final Lexer jsonLexer = new Lexer().
         skip("\\s+").
         keywords("[", "]", "{", "}", ":", ",").
         keywords("null", "true", "false").
-        recognizers(Float()).
-        recognizers(Int()).
-        recognizers(String()).
-        recognizers(QuotedString());
+        recognizers(Float(), Int(), String(), QuotedString());
 ```
 
 ### JSon Parser
