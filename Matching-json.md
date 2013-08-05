@@ -1,4 +1,3 @@
-
 Using SuitCase this can be achieved using dedicated stream token and parse cases.
 
 The JSON grammar is defined below. 
@@ -37,4 +36,10 @@ member.caseOf(Seq(String, Kwd(":"), value)).then.value(true);
 
 values.caseOf(Seq(value, Opt(Kwd(","), values))).then.value(true);
 value.caseOf(Alt(main, String, Int, Float, Kwd(Regex("null|true|false")))).then.value(true);
+```
+
+Therefore such functionality can be called easily in order to parse and validate a character sequence.
+
+``` java
+JSon.parse(JSon.stream("{'hello':'World'}");
 ```
