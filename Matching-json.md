@@ -12,8 +12,25 @@ values  ::= value (',' values)?
 value   ::= main | String | Int | Float | 'null' | 'false' | 'true'
 ```
 
-The parser using the Generic Lexer is a direct transcriptions of the previous set of 
-rules.
+### JSon Lexer
+
+The JSon can be easily defined using lexer capability. One important remark was the recognizers order 
+which is relevant. In fact the lexer tries each recognizer. No global automata is provided.
+
+``` java
+Lexer jsonLexer = new Lexer().
+        skip("\\s+").
+        keywords("[", "]", "{", "}", ":", ",").
+        keywords("null", "true", "false").
+        recognizers(Float()).
+        recognizers(Int()).
+        recognizers(String()).
+        recognizers(QuotedString());
+```
+
+### JSon Parser
+
+The parser using the Generic Lexer is a direct transcriptions of the previous set of rules.
 
 ``` java
 final Matcher<Lexer.Stream, Boolean> main, value, object, array, members, member, values;
