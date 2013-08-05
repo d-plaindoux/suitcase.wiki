@@ -22,7 +22,7 @@ Lexer lexer = new Lexer().
                   // Skip spaces
                   skip("\\s+");
 
-lexer.parse("42 Hello \"World\"");
+lexer.parse("42 Hello \\"World\\"");
 // produces a stream  << Int(42), Ident("Hello"), String("World") >>
 ```
 
