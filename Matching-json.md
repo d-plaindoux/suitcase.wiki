@@ -1,4 +1,4 @@
-Using SuitCase this can be achieved using dedicated stream token and parse cases.
+Using SuitCase and GenLex module the JSon parsing be achieved using dedicated stream token and parse cases.
 
 The JSON grammar is defined below. 
 
