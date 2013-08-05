@@ -3,3 +3,29 @@ instance in OCaml a `parser` is available thanks to ocamlp4 tool. Then writing p
 natural and directly accessible in the language itself. This features has also been defined
 in Scala using so-called Scala `Parsers`.
 
+GenLex is a set of cases able to match token stream produced by a specialized lexer 
+
+### Lexer
+
+The lexer is able to generate a stream of tokens based on recognizers. Basic recognizers are provided
+like `Ident` - for identifiers - `Int`, `Hexa` `Float` - for numbers, `String` (e.g. "Sample") and `QuotedString` (e.g. 'Sample') - for strings. Is addition a lexer
+is able to recognize strict string called keyword and skipped elements.
+
+``` java
+Lexer lexer = new Lexer().
+                  // Number
+                  recognizers(Float(), Hexa(), Int()).
+                  // String
+                  recognizers(String()).
+                  // Identifier
+                  recognizers(Ident("([\\p{L}_$][\\p{L}\\p{N}_$]*\\.)*[\\p{L}_$][\\p{L}\\p{N}_$]*")).
+                  // Skip spaces
+                  skip("\\s+");
+
+lexer.parse("42 Hello \"World\"");
+// produces a stream  << Int(42), Ident("Hello"), String("World") >>
+```
+
+### Parser
+
+### 
