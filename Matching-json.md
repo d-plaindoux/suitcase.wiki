@@ -18,7 +18,7 @@ The JSon can be easily defined using lexer capability. One important remark was 
 which is relevant. In fact the lexer tries each recognizer. No global automata is provided.
 
 ``` java
-Lexer jsonLexer = new Lexer().
+final Lexer jsonLexer = new Lexer().
         skip("\\s+").
         keywords("[", "]", "{", "}", ":", ",").
         keywords("null", "true", "false").
