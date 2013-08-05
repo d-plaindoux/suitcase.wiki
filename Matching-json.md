@@ -18,12 +18,12 @@ rules.
 ``` java
 final Matcher<Lexer.Stream, Boolean> main, value, object, array, members, member, values;
 
-main = parser(Matcher.create()),
-object = parser(Matcher.create()),
-value = parser(Matcher.create()),
-array = parser(Matcher.create()),
-members = parser(Matcher.create()),
-member = parser(Matcher.create()),
+main = parser(Matcher.create());
+object = parser(Matcher.create());
+value = parser(Matcher.create());
+array = parser(Matcher.create());
+members = parser(Matcher.create());
+member = parser(Matcher.create());
 values = parser(Matcher.create());
 
 main.caseOf(Alt(object, array)).then.value(true);
