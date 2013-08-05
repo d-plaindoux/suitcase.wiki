@@ -15,14 +15,14 @@ is able to recognize strict string called keyword and skipped elements.
 Lexer lexer = new Lexer().
                   // Number
                   recognizers(Float(), Hexa(), Int()).
-                  // String
-                  recognizers(String()).
+                  // Strings
+                  recognizers(String(), QuotedString()).
                   // Identifier
                   recognizers(Ident("([\\p{L}_$][\\p{L}\\p{N}_$]*\\.)*[\\p{L}_$][\\p{L}\\p{N}_$]*")).
                   // Skip spaces
                   skip("\\s+");
 
-lexer.parse("42 Hello \\"World\\"");
+lexer.parse("42 Hello 'World'");
 // produces a stream  << Int(42), Ident("Hello"), String("World") >>
 ```
 
