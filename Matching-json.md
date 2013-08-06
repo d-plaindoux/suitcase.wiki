@@ -52,5 +52,5 @@ value.caseOf(Alt(main, String, Int, Float, Kwd(Regex("null|true|false")))).then.
 Therefore such functionality can be called easily in order to parse and validate a character sequence.
 
 ``` java
-JSon.parse(JSon.stream("{'hello':'World'}");
+JSon.match(JSon.stream("{'hello':'World'}");
 ```
