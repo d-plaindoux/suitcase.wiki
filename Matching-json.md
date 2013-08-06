@@ -25,7 +25,7 @@ final Lexer jsonLexer = new Lexer().
         recognizers(Float(), Int(), String(), QuotedString());
 ```
 
-### JSon Parser
+### JSon Validation Parser
 
 The parser using the Generic Lexer is a direct transcriptions of the previous set of rules.
 The following example provides a simple and effective process for JSon validation.
