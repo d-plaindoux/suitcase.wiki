@@ -53,5 +53,15 @@ value.caseOf(Alt(main, String, Int, Float, Kwd(Regex("null|true|false")))).then.
 Therefore such functionality can be called easily in order to parse and validate a character sequence.
 
 ``` java
-JSon.match(JSon.stream("{'hello':'World'}");
+JSon.validate(JSon.stream("{'hello':'World'}");
+```
+
+### JSon parser
+
+Such parser only valid the syntax and do nothing more. In reality the library is able to parse and
+build in parallel a result. For instance a Json representation can be parsed and as a result a [Gson
+element](http://code.google.com/p/google-gson/) is provided.
+
+``` java
+JSon.with(new JSonToGSon()).match(JSon.stream("{'hello':'World'}"));
 ```
