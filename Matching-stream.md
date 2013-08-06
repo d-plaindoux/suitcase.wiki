@@ -26,3 +26,7 @@ lexer.parse("42 Hello 'World'");
 ```
 
 ### Parser <font color="red">In progress</font>
+
+A set of case able to match such token stream is proposed. Then using such cases we are able to build
+generic lexer.
+
