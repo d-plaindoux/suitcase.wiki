@@ -28,6 +28,7 @@ final Lexer jsonLexer = new Lexer().
 ### JSon Parser
 
 The parser using the Generic Lexer is a direct transcriptions of the previous set of rules.
+The following example provides a simple and effective process for JSon validation.
 
 ``` java
 final Matcher<Lexer.Stream, Boolean> main, value, object, array, members, member, values;
