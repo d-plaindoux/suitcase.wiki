@@ -63,5 +63,5 @@ build in parallel a result. For instance a Json representation can be parsed and
 element](http://code.google.com/p/google-gson/) is provided.
 
 ``` java
-JSon.with(new GSonBuilder()).match(JSon.stream("{'hello':'World'}"));
+JSon.withHandler(new GSonBuilder()).match(JSon.stream("{'hello':'World'}"));
 ```
