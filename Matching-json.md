@@ -61,7 +61,7 @@ JSon.validate(JSon.stream("{'hello':'World'}");
 Such parser only valid the syntax and do nothing more. In reality the library is able to parse and
 build in parallel a result using specific driver implementing `JSonHandler`. For instance a Json
 representation can be parsed and as a result a [Gson element](http://code.google.com/p/google-gson/) 
-is provided using a dedicate handler `GSonBuilder`.
+is provided using a dedicated handler `GSonBuilder`.
 
 ``` java
 JSon.withHandler(new GSonBuilder()).match(JSon.stream("{'hello':'World'}"));
