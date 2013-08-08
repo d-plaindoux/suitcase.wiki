@@ -11,7 +11,7 @@ public interface Case<T> {
     Option<MatchResult> unapply(T t);
     List<Class> variableTypes() default {
         return Arrays.asList();
-    };
+    }
 }
 ```
 
@@ -57,6 +57,9 @@ public class Succ implements Case<Integer> {
         }
 
         return new Option.None<>();
+    }
+    public List<Class> variableTypes() {
+        return value.variableTypes();
     }
 }
 ```
