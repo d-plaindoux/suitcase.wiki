@@ -50,6 +50,5 @@ eval.caseOf(var.of(Int)).then.function((int i1) -> i1);
 
 eval.match(lexer.parse("-1 + 2")); // Produces 1
 ```
- 
 
 
