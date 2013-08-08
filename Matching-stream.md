@@ -25,7 +25,7 @@ lexer.parse("42 Hello 'World'");
 // produces a stream  << Int(42), Ident("Hello"), String("World") >>
 ```
 
-### Parser <font color="red">In progress</font>
+### Parser
 
 A set of cases able to match such token stream is proposed. These case can be:
 
@@ -38,7 +38,8 @@ A set of cases able to match such token stream is proposed. These case can be:
 * `Alt( ?, ...)` for choice and
 * `Seq( ?, ...)`for sequence.
 
-Then using such cases we are able to build generic stream parser with a given lexer.
+Finally reentrant parser can be defined and used as a case matcher. Then using such cases 
+we are able to build generic stream parser with a given lexer.
 
 ### Example: Arithmetic expressions
 
