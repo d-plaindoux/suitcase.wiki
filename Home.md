@@ -20,7 +20,7 @@ In addition matching can be done with [conditionals](./wiki/Conditional-Matching
 
 #### [<font color="red">new</font>] Generic Lexer 
 
-A [Generic Parser mechanism](./wiki/Matching-Stream) based on expression synthesis using tokens recognition is available. This has been used for [JSON](./wiki/Matching-JSON) structure recognition like the [Scala one](http://booksites.artima.com/programming_in_scala_2ed/examples/html/ch33.html).
+A [Generic Parser mechanism](./wiki/Matching-Stream) based on expression synthesis using tokens recognition is available. This has been used for the [JSON](./wiki/Matching-JSON) structure recognition like the [Scala one](http://booksites.artima.com/programming_in_scala_2ed/examples/html/ch33.html).
 
 #### Ad-Hoc cases: Design on demand
 
