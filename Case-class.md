@@ -10,7 +10,7 @@ The object decomposition capability is given by a class implementing the followi
 public interface Case<T> {
     Option<MatchResult> unapply(T t);
     List<Class> variableTypes() default {
-        return Arrays.asList();
+        return new ArrayList<>();
     }
 }
 ```
