@@ -25,7 +25,7 @@ lexer.parse("42 Hello 'World'");
 
 ### Parser
 
-A set of cases able to match such token stream is proposed. These case can be:
+A set of cases able to match such token stream is proposed. These cases can be:
 
 * `Kwd( ? )` for keywords,
 * `Ident` for identifier,
