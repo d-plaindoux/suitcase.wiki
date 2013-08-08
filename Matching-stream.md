@@ -32,9 +32,9 @@ A set of cases able to match such token stream is proposed. These case can be:
 * `Int` for integer,
 * `Float` for float,
 * `String`for string like "..." or '...'
-* `Opt( ? )` for optional part
-* `Alt( ?, ...)` for choice and
-* `Seq( ?, ...)`for sequence.
+* `Seq( ?, ...)`for sequence,
+* `Opt( ?, ...)` for optional part and
+* `Alt( ?, ...)` for choice.
 
 Finally reentrant parser can be defined and used as a case matcher. Then using such cases 
 we are able to build generic stream parser with a given lexer.
