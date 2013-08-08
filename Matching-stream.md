@@ -12,10 +12,8 @@ is able to recognize strict string called keyword and skipped elements.
 
 ``` java
 Lexer lexer = new Lexer().
-                  // Number
-                  recognizers(Float(), Hexa(), Int()).
-                  // Strings
-                  recognizers(String(), QuotedString()).
+                  // Number and String
+                  recognizers(Float(), Hexa(), Int(), String(), QuotedString()).
                   // Identifier
                   recognizers(Ident("([\\p{L}_$][\\p{L}\\p{N}_$]*\\.)*[\\p{L}_$][\\p{L}\\p{N}_$]*")).
                   // Skip spaces
