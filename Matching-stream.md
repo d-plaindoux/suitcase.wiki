@@ -27,6 +27,30 @@ lexer.parse("42 Hello 'World'");
 
 ### Parser <font color="red">In progress</font>
 
-A set of case able to match such token stream is proposed. Then using such cases we are able to build
-generic lexer.
+A set of cases able to match such token stream is proposed. These case can be:
+
+* `Kwd( ? )` for keywords,
+* `Ident` for identifier,
+* `Int` for integer,
+* `Float` for float,
+* `String`for string like "..." or '...'
+* `Opt( ? )` for optional part
+* `Alt( ?, ...)` for choice and
+* `Seq( ?, ...)`for sequence.
+
+Then using such cases we are able to build generic stream parser with a given lexer.
+
+### Example: Arithmetic expressions
+
+``` java
+Lexer lexer = new Lexer().recognizers(Int()).keywords("+").skip("\\s+");
+
+Match<TokenStream,Int> eval = parser(Match.create());
+eval.caseOf(Seq(var.of(Int),Kwd("+"),var.of(eval))).then.function((int i1, int i2) -> i1 + i2);
+eval.caseOf(var.of(Int)).then.function((int i1) -> i1);
+
+eval.match(lexer.parse("1 + 2")); // Produces 3
+```
+ 
+
 
