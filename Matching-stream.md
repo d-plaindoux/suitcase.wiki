@@ -28,13 +28,13 @@ lexer.parse("42 Hello 'World'");
 A set of cases able to match such token stream is proposed. These cases can be:
 
 * `Kwd` or `Kwd( ? )` for keywords,
-* `Ident` or `Ident( ? )` for identifier,
-* `Int` or `Int( ? )`for integer,
-* `Float` or `Float( ? )`for float,
-* `String` or `String( ? )` for string like "..." or '...'
-* `Seq( ?, ...)`for sequence,
-* `Opt( ?, ...)` for optional part and
-* `Alt( ?, ...)` for choice.
+* `Ident` or `Ident( ? )` for identifiers,
+* `Int` or `Int( ? )`for integers,
+* `Float` or `Float( ? )`for floats,
+* `String` or `String( ? )` for strings like "..." or '...'
+* `Seq( ?, ...)`for sequences,
+* `Opt( ?, ...)` for optional parts and
+* `Alt( ?, ...)` for choices.
 
 Finally reentrant parser can be defined and used as a case matcher. Then using such cases 
 we are able to build generic stream parser with a given lexer.
