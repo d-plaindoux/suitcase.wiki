@@ -44,11 +44,13 @@ we are able to build generic stream parser with a given lexer.
 ``` java
 Lexer lexer = new Lexer().recognizers(Int()).keywords("+","-","(",")").skip("\\s+");
 
-Match<TokenStream,Integer> eval = parser(Match.create());
-eval.caseOf(Seq(Int(var),Kwd("+"),var.of(eval))).then.function((Integer i1, Integer i2) -> i1 + i2);
-eval.caseOf(Seq(Int(var),Kwd("-"),var.of(eval))).then.function((Integer i1, Integer i2) -> i1 - i2);
-eval.caseOf(Seq(Kwd("("),var.of(eval),Kwd(")")).then.function((Integer i1) -> i1);
-eval.caseOf(Int(var)).then.function((Integer i1) -> i1);
+// expr ::= Int '+' expr | Int '-' expr | '(' expr ')'
 
-eval.match(lexer.parse("-1 - (2 + 1)")); // Produces -4
+Match<TokenStream,Integer> expr = parser(Match.create());
+expr.caseOf(Seq(Int(var),Kwd("+"),var.of(expr))).then.function((Integer i1, Integer i2) -> i1 + i2);
+expr.caseOf(Seq(Int(var),Kwd("-"),var.of(expr))).then.function((Integer i1, Integer i2) -> i1 - i2);
+expr.caseOf(Seq(Kwd("("),var.of(expr),Kwd(")")).then.function((Integer i1) -> i1);
+expr.caseOf(Int(var)).then.function((Integer i1) -> i1);
+
+expr.match(lexer.parse("-1 - (2 + 1)")); // Produces -4
 ```
