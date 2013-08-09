@@ -45,8 +45,8 @@ we are able to build generic stream parser with a given lexer.
 Lexer lexer = new Lexer().recognizers(Int()).keywords("+").skip("\\s+");
 
 Match<TokenStream,Int> eval = parser(Match.create());
-eval.caseOf(Seq(var.of(Int),Kwd("+"),var.of(eval))).then.function((int i1, int i2) -> i1 + i2);
-eval.caseOf(var.of(Int)).then.function((int i1) -> i1);
+eval.caseOf(Seq(Int(var),Kwd("+"),var.of(eval))).then.function((Integer i1, Integer i2) -> i1 + i2);
+eval.caseOf(Int(var)).then.function((Integer i1) -> i1);
 
 eval.match(lexer.parse("-1 + 2")); // Produces 1
 ```
