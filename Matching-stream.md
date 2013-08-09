@@ -27,7 +27,7 @@ lexer.parse("42 Hello 'World'");
 
 A set of cases able to match such token stream is proposed. These cases can be:
 
-* `Kwd( ? )` for keywords,
+* `Kwd` or `Kwd( ? )` for keywords,
 * `Ident` or `Ident( ? )` for identifier,
 * `Int` or `Int( ? )`for integer,
 * `Float` or `Float( ? )`for float,
