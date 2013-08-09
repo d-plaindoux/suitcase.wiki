@@ -50,5 +50,5 @@ eval.caseOf(Seq(Int(var),Kwd("-"),var.of(eval))).then.function((Integer i1, Inte
 eval.caseOf(Seq(Kwd("("),var.of(eval),Kwd(")")).then.function((Integer i1) -> i1);
 eval.caseOf(Int(var)).then.function((Integer i1) -> i1);
 
-eval.match(lexer.parse("-1 + (2 - 1)")); // Produces 0
+eval.match(lexer.parse("-1 - (2 + 1)")); // Produces -4
 ```
