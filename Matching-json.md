@@ -1,4 +1,5 @@
-Using SuitCase and GenLex module the JSon parsing be achieved using dedicated stream token and parse cases.
+Using SuitCase and GenLex module the JSon parsing be achieved using dedicated stream token and parse cases
+like the one designed using [Scala parser](http://booksites.artima.com/programming_in_scala_2ed/examples/html/ch33.html).
 
 The JSON grammar is defined below. 
 
