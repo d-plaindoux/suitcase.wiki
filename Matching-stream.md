@@ -42,11 +42,12 @@ we are able to build generic stream parser with a given lexer.
 ### Example: Arithmetic expressions
 
 ``` java
-Lexer lexer = new Lexer().recognizers(Int()).keywords("+").skip("\\s+");
+Lexer lexer = new Lexer().recognizers(Int()).keywords("+","-").skip("\\s+");
 
 Match<TokenStream,Integer> eval = parser(Match.create());
 eval.caseOf(Seq(Int(var),Kwd("+"),var.of(eval))).then.function((Integer i1, Integer i2) -> i1 + i2);
+eval.caseOf(Seq(Int(var),Kwd("-"),var.of(eval))).then.function((Integer i1, Integer i2) -> i1 - i2);
 eval.caseOf(Int(var)).then.function((Integer i1) -> i1);
 
-eval.match(lexer.parse("-1 + 2")); // Produces 1
+eval.match(lexer.parse("-1 + 2 - 1")); // Produces 0
 ```
