@@ -28,10 +28,10 @@ lexer.parse("42 Hello 'World'");
 A set of cases able to match such token stream is proposed. These cases can be:
 
 * `Kwd( ? )` for keywords,
-* `Ident` for identifier,
-* `Int` for integer,
-* `Float` for float,
-* `String`for string like "..." or '...'
+* `Ident` or `Ident( ? )` for identifier,
+* `Int` or `Int( ? )`for integer,
+* `Float` or `Float( ? )`for float,
+* `String` or `String( ? )` for string like "..." or '...'
 * `Seq( ?, ...)`for sequence,
 * `Opt( ?, ...)` for optional part and
 * `Alt( ?, ...)` for choice.
@@ -50,5 +50,4 @@ eval.caseOf(var.of(Int)).then.function((int i1) -> i1);
 
 eval.match(lexer.parse("-1 + 2")); // Produces 1
 ```
-
 
