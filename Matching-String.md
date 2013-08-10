@@ -34,7 +34,7 @@ Indeed a string can be matched using inherited equality predicate but the select
 
 One important feature with regular expression is the capability to retrieve string fragment matched by 
 groups. This is done using the variable binding proposed by the pattern matching and groups in the 
-regular expression.
+regular expression. Then when the matching is done value attached to the variable is a list of string.
 
 ``` java
   ...
