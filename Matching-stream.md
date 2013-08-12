@@ -39,7 +39,7 @@ A set of cases able to match such token stream is proposed. These cases can be:
 Finally reentrant parser can be defined and used as a case matcher. Then using such cases 
 we are able to build generic stream parser with a given lexer.
 
-### Example: Arithmetic expressions
+#### Example: Arithmetic expressions
 
 ``` java
 Lexer lexer = new Lexer().recognizers(Int()).keywords("+","-","(",")").skip("\\s+");
@@ -53,4 +53,35 @@ expr.caseOf(Seq(Kwd("("),var.of(expr),Kwd(")")).then.function((Integer i1) -> i1
 expr.caseOf(Int(var)).then.function((Integer i1) -> i1);
 
 expr.match(lexer.parse("-1 - (2 + 1)")); // Produces -4
+```
+
+### Parser with more than one Lexer
+
+Some grammars relies on complex grammar where token are not identified in the same way. 
+
+#### Naive XML Parser
+
+``` Java
+Lexer elementLexer = new Lexer().
+        skip("\\s+").
+        keywords("<", ">", "</", "/>", "=").
+        recognizers(TokenRecognizer.String(), TokenRecognizer.QuotedString(), JavaLexer.IDENT);
+
+Lexer contentLexer = new Lexer().
+        keywords("<", "</").
+        recognizers(CDataRecognizer("[^<]+")); // Dedicated token recognizer has been designed
+
+final Matcher<TokenStream, Boolean> element, content, attributes;
+
+element = parser(Matcher.<TokenStream, Boolean>create(), elementLexer);
+content = parser(Matcher.<TokenStream, Boolean>create(), contentLexer);
+attributes = parser(Matcher.<TokenStream, Boolean>create(), elementLexer);
+
+element.caseOf(Seq(Kwd("<"), Ident(var), attributes, Kwd("/>"))).then.value(true);
+element.caseOf(Seq(Kwd("<"), Ident(var), attributes, Kwd(">"), content, Kwd("</"), Ident(var), Kwd(">"))).
+                then.function((String o1, String o2) -> o1.equals(o2));
+
+content.caseOf(Opt(Seq(Alt(CData, element), content))).then.value(true);
+
+attributes.caseOf(Opt(Seq(Ident, Kwd("="), String, attributes))).then.value(true);
 ```
