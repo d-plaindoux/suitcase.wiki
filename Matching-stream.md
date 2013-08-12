@@ -61,7 +61,7 @@ Some grammars relies on complex grammar where token are not identified in the sa
 
 #### Naive XML Parser
 
-``` Java
+``` java
 Lexer elementLexer = new Lexer().
         skip("\\s+").
         keywords("<", ">", "</", "/>", "=").
