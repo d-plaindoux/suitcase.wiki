@@ -77,7 +77,7 @@ element = parser(Matcher.<TokenStream, Boolean>create(), elementLexer);
 content = parser(Matcher.<TokenStream, Boolean>create(), contentLexer);
 attributes = parser(Matcher.<TokenStream, Boolean>create(), elementLexer);
 
-element.caseOf(Seq(Kwd("<"), Ident(var), attributes, Kwd("/>"))).then.value(true);
+element.caseOf(Seq(Kwd("<"), Ident, attributes, Kwd("/>"))).then.value(true);
 element.caseOf(Seq(Kwd("<"), Ident(var), attributes, Kwd(">"), content, Kwd("</"), Ident(var), Kwd(">"))).
                 then.function((String o1, String o2) -> o1.equals(o2));
 
