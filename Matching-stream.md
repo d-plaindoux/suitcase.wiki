@@ -69,7 +69,7 @@ Lexer elementLexer = new Lexer().
 
 Lexer contentLexer = new Lexer().
         keywords("<", "</").
-        recognizers(CDataRecognizer("[^<]+")); // Dedicated token recognizer has been designed
+        recognizers(TextRecognizer("[^<]+")); // Dedicated token recognizer has been designed
 
 final Matcher<TokenStream, Boolean> element, content, attributes;
 
@@ -81,7 +81,7 @@ element.caseOf(Seq(Kwd("<"), Ident, attributes, Kwd("/>"))).then.value(true);
 element.caseOf(Seq(Kwd("<"), Ident(var), attributes, Kwd(">"), content, Kwd("</"), Ident(var), Kwd(">"))).
                 then.function((String o1, String o2) -> o1.equals(o2));
 
-content.caseOf(Opt(Seq(Alt(CData, element), content))).then.value(true);
+content.caseOf(Opt(Seq(Alt(Text, element), content))).then.value(true);
 
 attributes.caseOf(Opt(Seq(Ident, Kwd("="), String, attributes))).then.value(true);
 ```
