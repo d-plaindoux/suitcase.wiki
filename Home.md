@@ -18,7 +18,7 @@ In addition matching can be done with [conditionals](./wiki/Conditional-Matching
 * [Matching XML](./wiki/Matching-XML) or
 * [Matching Object](./wiki/Matching-Object).
 
-#### Generic Lexer 
+#### Generic Parser 
 
 A [Generic Parser mechanism](./wiki/Matching-Stream) based on expression synthesis using tokens recognition is available. This has been used for the [JSON](./wiki/Matching-JSON) structure recognition.
 
