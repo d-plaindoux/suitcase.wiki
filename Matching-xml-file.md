@@ -1,6 +1,5 @@
 Some grammars relies on complex grammar where tokens are not identified in the same way. For instance in the 
-XML definition text has two different definitions. First one was a sequence of characters without `<` and blocs in `<![CDATA[ ... ]]>`. For this purpose token streams are not produced in the same manner because 
-token recognizers are different. Finally each reentrant parser can be defined with a specific lexer.
+XML definition text has two different definitions. First one was a sequence of characters without `<` and encapsulated blocs `<![CDATA[ ... ]]>`. For this purpose token streams are not produced in the same manner because token recognizers are different. IN addition each reentrant parser can be defined with a specific lexer in order to provide flexible and adaptable generic parsers.
 
 #### Naive XML Lexers
 
