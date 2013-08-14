@@ -24,6 +24,10 @@ In addition matching can be done with [conditionals](./wiki/Conditional-Matching
 
 A description explaining how case class is designed is given in the [Case class design](./wiki/Case-class).
 
+### Pattern Matching in action: Akka event handler
+
+Using this mechanism [Akka actors receiver](./wiki/Matching-Actor-Message) can be done easily for Java implementation of course since Scala already provides case class paradigm in the language.
+
 ## Generic Parser 
 
 A [Generic Parser mechanism](./wiki/Matching-Stream) based on expression synthesis using tokens recognition is available. 
@@ -32,7 +36,3 @@ See also:
 
 * the [JSON](./wiki/Matching-JSON) structure recognition.
 * the [XML](./wiki/Matching-XML-file) structure recognition
-
-### Pattern Matching in action: Akka event handler
-
-Using this mechanism [Akka actors receiver](./wiki/Matching-Actor-Message) can be done easily for Java implementation of course since Scala already provides case class paradigm in the language.
