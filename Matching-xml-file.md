@@ -42,7 +42,6 @@ elements.caseOf(Seq(Alt(comment, cdata, text, element), Opt(elements))).then.val
 comment.caseOf(Seq(Kwd("<!--"), Text, Kwd("-->"),Opt(comment))).then.value(true);
 cdata.caseOf(Seq(Kwd("<![CDATA["), Text, Kwd("]]>"))).then.value(true);
 text.caseOf(Text).then.value(true);
-
 element.caseOf(Seq(Kwd("<"), Ident, Opt(attributes), Kwd("/>"))).then.value(true);
 element.caseOf(Seq(Kwd("<"), Ident(var), Opt(attributes), Kwd(">"), Opt(content), Kwd("</"), Ident(var), Kwd(">"))).
                 then.function((String o1, String o2) -> o1.equals(o2));
