@@ -17,21 +17,26 @@ Lexer cdataLexer = new Lexer().
         keywords("<![CDATA[", "]]>").
         recognizers(TextRecognizer(".*?(?=]]>)"));
 
+Lexer commentLexer = new Lexer().
+        keywords("<!--", "-->").
+        recognizers(TextRecognizer(".*?(?=--)"));
 ```
 
 ### Naive XML Parsers
 
 ``` java
-Matcher<TokenStream, Boolean> elements, element, text, cdata, attributes;
+Matcher<TokenStream, Boolean> elements, comment, element, text, cdata, attributes;
 
-element = parser(Matcher.<TokenStream, Boolean>create(), elementLexer);
 elements = parser(Matcher.<TokenStream, Boolean>create(), elementLexer);
+comment = parser(Matcher.<TokenStream, Boolean>create(), commentLexer);
+element = parser(Matcher.<TokenStream, Boolean>create(), elementLexer);
 text = parser(Matcher.<TokenStream, Boolean>create(), textLexer);
 cdata = parser(Matcher.<TokenStream, Boolean>create(), cdataLexer);
 attributes = parser(Matcher.<TokenStream, Boolean>create(), elementLexer);
 
-elements.caseOf(Seq(Alt(cdata, text, element), Opt(elements))).then.value(true);
+elements.caseOf(Seq(Alt(comment, cdata, text, element), Opt(elements))).then.value(true);
 
+comment.caseOf(Seq(Kwd("<!--"), Text, Kwd("-->"))).then.value(true);
 cdata.caseOf(Seq(Kwd("<![CDATA["), Text, Kwd("]]>"))).then.value(true);
 text.caseOf(Text).then.value(true);
 
