@@ -25,8 +25,9 @@ Lexer commentLexer = new Lexer().
 ### Naive XML Parsers
 
 ``` java
-Matcher<TokenStream, Boolean> elements, comment, element, text, cdata, attributes;
+Matcher<TokenStream, Boolean> main, elements, comment, element, text, cdata, attributes;
 
+main = parser(Matcher.<TokenStream, Boolean>create(), elementLexer);
 elements = parser(Matcher.<TokenStream, Boolean>create(), elementLexer);
 comment = parser(Matcher.<TokenStream, Boolean>create(), commentLexer);
 element = parser(Matcher.<TokenStream, Boolean>create(), elementLexer);
@@ -34,9 +35,11 @@ text = parser(Matcher.<TokenStream, Boolean>create(), textLexer);
 cdata = parser(Matcher.<TokenStream, Boolean>create(), cdataLexer);
 attributes = parser(Matcher.<TokenStream, Boolean>create(), elementLexer);
 
+main.caseOf(Seq(Opt(comment),element,Opt(comment)).then.value(true);
+
 elements.caseOf(Seq(Alt(comment, cdata, text, element), Opt(elements))).then.value(true);
 
-comment.caseOf(Seq(Kwd("<!--"), Text, Kwd("-->"))).then.value(true);
+comment.caseOf(Seq(Kwd("<!--"), Text, Kwd("-->"),Opt(comment))).then.value(true);
 cdata.caseOf(Seq(Kwd("<![CDATA["), Text, Kwd("]]>"))).then.value(true);
 text.caseOf(Text).then.value(true);
 
