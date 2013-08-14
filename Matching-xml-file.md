@@ -48,5 +48,5 @@ element.caseOf(Seq(Kwd("<"), Ident(var), Opt(attributes), Kwd(">"), Opt(content)
 
 attributes.caseOf(Seq(Ident, Kwd("="), String, Opt(attributes))).then.value(true);
 
-main.match(elementLexer.parse("<Hello> World ! </Hello>");
+main.match(elementLexer.parse("<say> Hello World ! </say>");
 ```
