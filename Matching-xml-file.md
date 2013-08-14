@@ -1,6 +1,6 @@
-### Parser with more than one Lexer
-
-Some grammars relies on complex grammar where token are not identified in the same way. 
+Some grammars relies on complex grammar where tokens are not identified in the same way. For instance in the 
+XML definition text has two different definitions. First one was a sequence of characters without `<` and 
+bloc in `<![CDATA[ ... ]]>`. 
 
 #### Naive XML Parser
 
