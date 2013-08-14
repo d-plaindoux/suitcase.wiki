@@ -47,41 +47,11 @@ Lexer lexer = new Lexer().recognizers(Int()).keywords("+","-","(",")").skip("\\s
 // expr ::= Int '+' expr | Int '-' expr | '(' expr ')'
 
 Match<TokenStream,Integer> expr = parser(Match.create());
+
 expr.caseOf(Seq(Int(var),Kwd("+"),var.of(expr))).then.function((Integer i1, Integer i2) -> i1 + i2);
 expr.caseOf(Seq(Int(var),Kwd("-"),var.of(expr))).then.function((Integer i1, Integer i2) -> i1 - i2);
 expr.caseOf(Seq(Kwd("("),var.of(expr),Kwd(")")).then.function((Integer i1) -> i1);
 expr.caseOf(Int(var)).then.function((Integer i1) -> i1);
 
 expr.match(lexer.parse("-1 - (2 + 1)")); // Produces -4
-```
-
-### Parser with more than one Lexer
-
-Some grammars relies on complex grammar where token are not identified in the same way. 
-
-#### Naive XML Parser
-
-``` java
-Lexer elementLexer = new Lexer().
-        skip("\\s+").
-        keywords("<", ">", "</", "/>", "=").
-        recognizers(TokenRecognizer.String(), TokenRecognizer.QuotedString(), JavaLexer.IDENT);
-
-Lexer contentLexer = new Lexer().
-        keywords("<", "</").
-        recognizers(TextRecognizer("[^<]+")); // Dedicated token recognizer has been designed
-
-final Matcher<TokenStream, Boolean> element, content, attributes;
-
-element = parser(Matcher.<TokenStream, Boolean>create(), elementLexer);
-content = parser(Matcher.<TokenStream, Boolean>create(), contentLexer);
-attributes = parser(Matcher.<TokenStream, Boolean>create(), elementLexer);
-
-element.caseOf(Seq(Kwd("<"), Ident, attributes, Kwd("/>"))).then.value(true);
-element.caseOf(Seq(Kwd("<"), Ident(var), attributes, Kwd(">"), content, Kwd("</"), Ident(var), Kwd(">"))).
-                then.function((String o1, String o2) -> o1.equals(o2));
-
-content.caseOf(Opt(Seq(Alt(Text, element), content))).then.value(true);
-
-attributes.caseOf(Opt(Seq(Ident, Kwd("="), String, attributes))).then.value(true);
 ```
