@@ -25,7 +25,7 @@ A [Generic Parser mechanism](./wiki/Matching-Stream) based on expression synthes
 See also:
 
 * the [JSON](./wiki/Matching-JSON) structure recognition.
-* the [XML](./Matching-xml-file) structure recognition
+* the [XML](./wiki/Matching-XML-file) structure recognition
 
 #### Ad-Hoc cases: Design on demand
 
