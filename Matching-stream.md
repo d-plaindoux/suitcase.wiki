@@ -4,7 +4,7 @@ thanks to ocamlp4 tool. Then writing parsers can be natural and directly accessi
 
 GenLex is a set of cases able to match token stream produced by a specialized lexer and this has been used for the [JSON](./Matching-json) structure recognition. When parsing requires different lexers this can be done 
 easily setting for each reentrant parser the corresponding lexer. This last case is illustrated for [XML file 
-parsing]'(./Matching-XML-file).
+parsing](./Matching-XML-file).
 
 ### Lexer
 
