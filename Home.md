@@ -20,7 +20,12 @@ In addition matching can be done with [conditionals](./wiki/Conditional-Matching
 
 #### Generic Parser 
 
-A [Generic Parser mechanism](./wiki/Matching-Stream) based on expression synthesis using tokens recognition is available. This has been used for the [JSON](./wiki/Matching-JSON) structure recognition.
+A [Generic Parser mechanism](./wiki/Matching-Stream) based on expression synthesis using tokens recognition is available. 
+
+See also:
+
+* the [JSON](./wiki/Matching-JSON) structure recognition.
+* the [XML](./Matching-xml-file) structure recognition
 
 #### Ad-Hoc cases: Design on demand
 
