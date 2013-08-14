@@ -1,6 +1,6 @@
 Some grammars relies on complex grammar where tokens are not identified in the same way. For instance in the 
-XML definition text has two different definitions. First one was a sequence of characters without `<` and 
-bloc in `<![CDATA[ ... ]]>`. 
+XML definition text has two different definitions. First one was a sequence of characters without 
+`chars - "<"` and blocs in `<![CDATA[ chars - "]]>" ]]>`. 
 
 #### Naive XML Parser
 
