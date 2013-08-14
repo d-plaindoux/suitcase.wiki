@@ -46,14 +46,17 @@ we are able to build generic stream parser with a given lexer.
 ``` java
 Lexer lexer = new Lexer().recognizers(Int()).keywords("+","-","(",")").skip("\\s+");
 
-// expr ::= Int '+' expr | Int '-' expr | '(' expr ')'
+// expr ::= sexpr '+' expr | sexpr '-' expr | sexpr
+// sexpr ::= Int | '(' expr ')'
 
-Match<TokenStream,Integer> expr = parser(Match.create());
+Match<TokenStream,Integer> expr, sexpr = parser(Match.create());
 
-expr.caseOf(Seq(Int(var),Kwd("+"),var.of(expr))).then.function((Integer i1, Integer i2) -> i1 + i2);
-expr.caseOf(Seq(Int(var),Kwd("-"),var.of(expr))).then.function((Integer i1, Integer i2) -> i1 - i2);
-expr.caseOf(Seq(Kwd("("),var.of(expr),Kwd(")")).then.function((Integer i1) -> i1);
-expr.caseOf(Int(var)).then.function((Integer i1) -> i1);
+expr.caseOf(Seq(var.of(sexpr),Kwd("+"),var.of(expr))).then.function((Integer i1, Integer i2) -> i1 + i2);
+expr.caseOf(Seq(var.of(sexpr),Kwd("-"),var.of(expr))).then.function((Integer i1, Integer i2) -> i1 - i2);
+expr.caseOf(var.of(sexpr)).then.function((Integer i1) -> i1);
+
+sexpr.caseOf(Seq(Kwd("("),var.of(expr),Kwd(")")).then.function((Integer i1) -> i1);
+sexpr.caseOf(Int(var)).then.function((Integer i1) -> i1);
 
 expr.match(lexer.parse("-1 - (2 + 1)")); // Produces -4
 ```
