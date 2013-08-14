@@ -1,0 +1,40 @@
+### Parser with more than one Lexer
+
+Some grammars relies on complex grammar where token are not identified in the same way. 
+
+#### Naive XML Parser
+
+``` java
+Lexer elementLexer = new Lexer().
+        skip("\\s+").
+        keywords("<", ">", "</", "/>", "=").
+        recognizers(TokenRecognizer.String(), TokenRecognizer.QuotedString(), JavaLexer.IDENT);
+
+Lexer textLexer = new Lexer().
+        recognizers(TextRecognizer("[^<]+"));
+
+Lexer cdataLexer = new Lexer().
+        keywords("<![CDATA[", "]]>").
+        recognizers(TextRecognizer(".*?(?=]]>)"));
+
+Matcher<TokenStream, Boolean> elements, element, text, cdata, attributes;
+
+element = parser(Matcher.<TokenStream, Boolean>create(), elementLexer);
+elements = parser(Matcher.<TokenStream, Boolean>create(), elementLexer);
+text = parser(Matcher.<TokenStream, Boolean>create(), textLexer);
+cdata = parser(Matcher.<TokenStream, Boolean>create(), cdataLexer);
+attributes = parser(Matcher.<TokenStream, Boolean>create(), elementLexer);
+
+elements.caseOf(Seq(Alt(cdata, text, element), Opt(elements))).then.value(true);
+
+cdata.caseOf(Seq(Kwd("<![CDATA["), Text, Kwd("]]>"))).then.value(true);
+text.caseOf(Text).then.value(true);
+
+element.caseOf(Seq(Kwd("<"), Ident, Opt(attributes), Kwd("/>"))).then.value(true);
+element.caseOf(Seq(Kwd("<"), Ident(var), Opt(attributes), Kwd(">"), Opt(content), Kwd("</"), Ident(var), Kwd(">"))).
+                then.function((String o1, String o2) -> o1.equals(o2));
+
+attributes.caseOf(Seq(Ident, Kwd("="), String, Opt(attributes))).then.value(true);
+
+element.match(elementLexer.parse("<Hello> World ! </Hello>");
+```
