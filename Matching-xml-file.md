@@ -2,7 +2,7 @@ Some grammars relies on complex grammar where tokens are not identified in the s
 XML definition text has two different definitions. First one was a sequence of characters without `<` and blocs in `<![CDATA[ ... ]]>`. For this purpose token streams are not produced in the same manner because 
 token recognizers are different. Finally each reentrant parser can be defined with a specific lexer.
 
-#### Naive XML Parser
+#### Naive XML Lexers
 
 ``` java
 Lexer elementLexer = new Lexer().
@@ -17,6 +17,11 @@ Lexer cdataLexer = new Lexer().
         keywords("<![CDATA[", "]]>").
         recognizers(TextRecognizer(".*?(?=]]>)"));
 
+```
+
+### Naive XML Parsers
+
+``` java
 Matcher<TokenStream, Boolean> elements, element, text, cdata, attributes;
 
 element = parser(Matcher.<TokenStream, Boolean>create(), elementLexer);
