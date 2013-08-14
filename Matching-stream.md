@@ -46,10 +46,13 @@ we are able to build generic stream parser with a given lexer.
 ``` java
 Lexer lexer = new Lexer().recognizers(Int()).keywords("+","-","(",")").skip("\\s+");
 
-// expr ::= sexpr '+' expr | sexpr '-' expr | sexpr
+// expr  ::= sexpr '+' expr | sexpr '-' expr | sexpr
 // sexpr ::= Int | '(' expr ')'
 
-Match<TokenStream,Integer> expr, sexpr = parser(Match.create());
+Match<TokenStream,Integer> expr, sexpr;
+
+expr = parser(Match.create());
+sexpr = parser(Match.create());
 
 expr.caseOf(Seq(var.of(sexpr),Kwd("+"),var.of(expr))).then.function((Integer i1, Integer i2) -> i1 + i2);
 expr.caseOf(Seq(var.of(sexpr),Kwd("-"),var.of(expr))).then.function((Integer i1, Integer i2) -> i1 - i2);
