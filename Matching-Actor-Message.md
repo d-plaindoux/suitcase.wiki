@@ -1,7 +1,7 @@
 In Akka the pattern matching is mainly used when messages received by an actor must be 
 managed or routed or something else. In Scala this is naturally proposed by case classes
 but in the Java side there is no specific solution except `instanceof` or equals which is
-simply hideous! SuitCase pattern matching can be a solution for the design of actors 
+simply ugly! SuitCase pattern matching can be a solution for the design of actors 
 receivers.
 
 ``` java
