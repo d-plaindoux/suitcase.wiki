@@ -88,6 +88,10 @@ public final class Peano {
 }
 ```
 
+The naming convention dedicated to Java is not respected here in particular for `Zero` and `Succ` 
+which start with an uppercase! Nevertheless this provides the same syntactic formulation and expressiveness
+has the one used on functional languages or Scala.
+
 ### Peano decomposition in action
 
 Using these definitions we can therefore propose matchers. 
