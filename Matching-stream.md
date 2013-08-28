@@ -2,7 +2,7 @@ Pattern matching coupled with a `lexer` can bring new approach dedicated term re
 instance an [OCaml Parser](http://caml.inria.fr/pub/docs/tutorial-camlp4/tutorial002.html) is available 
 thanks to ocamlp4 tool. Then writing parsers can be natural and directly accessible in the language. This features has also been defined in Scala using so-called [Scala Parsers](http://www.scala-lang.org/api/current/index.html#scala.util.parsing.combinator.Parsers).
 
-GenLex is a set of cases able to match token stream produced by a specialized lexer and this has been used for the [JSON](./Matching-json) structure recognition. When parsing requires different lexers this can be done 
+The SuitCase generic parse is a set of cases able to match token stream produced by a specialized lexer and this has been used for the [JSON](./Matching-json) structure recognition. When parsing requires different lexers this can be done 
 easily setting for each reentrant parser the corresponding lexer. This last case is illustrated for [XML file 
 parsing](./Matching-XML-file).
 
