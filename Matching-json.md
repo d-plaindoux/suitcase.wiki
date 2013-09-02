@@ -57,9 +57,9 @@ Therefore such functionality can be called easily in order to parse and validate
 JSon.validate(JSon.stream("{'hello':'World'}");
 ```
 
-### JSon parser
+### Generic JSon parser
 
-Such parser only valid the syntax and do nothing more. In reality the provided library is able to parse and
+Such previous parser only valid the syntax and do nothing more. In reality the provided library is able to parse and
 build in parallel a result using specific driver implementing `JSonHandler`. For instance a Json
 representation can be parsed and as a result a [Gson element](http://code.google.com/p/google-gson/) 
 is built using a specific handler `GSonBuilder`.
