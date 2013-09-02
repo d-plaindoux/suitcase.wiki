@@ -21,8 +21,8 @@ which is relevant. In fact the lexer tries each recognizer. No global automata i
 ``` java
 final Lexer jsonLexer = new Lexer().
         skip("\\s+").
-        keywords("[", "]", "{", "}", ":", ",").
-        keywords("null", "true", "false").
+        recognizers(Keyword("["), Keyword("]"), Keyword("{"), Keyword("}"), Keyword(":"), Keyword(",")).
+        recognizers(Keyword("null"), Keyword("true"), Keyword("false")).
         recognizers(Float(), Int(), String(), QuotedString());
 ```
 
