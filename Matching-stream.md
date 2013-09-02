@@ -44,7 +44,10 @@ we are able to build generic stream parser with a given lexer.
 #### Example: Arithmetic expressions
 
 ``` java
-Lexer lexer = new Lexer().recognizers(Int()).keywords("+","-","(",")").skip("\\s+");
+Lexer lexer = new Lexer().  
+                  recognizers(Int()).
+                  recognizers(Keyword("+"),Keyword("-"),Keyword("("),Keyword(")")).
+                  skip("\\s+");
 
 // expr  ::= sexpr '+' expr | sexpr '-' expr | sexpr
 // sexpr ::= Int | '(' expr ')'
