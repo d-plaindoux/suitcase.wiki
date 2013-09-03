@@ -43,9 +43,10 @@ Lexer idents = new Lexer().
 
 TokenStream stream = ints.parse("42 Hello 'World'");
 stream.nextToken();
-
-stream.setLexer(idents); stream.nextToken();
-stream.setLexer(strings); stream.nextToken();
+stream.setLexer(idents); 
+stream.nextToken();
+stream.setLexer(strings); 
+stream.nextToken();
 
 // produces the token stream  << Int(42), Ident("Hello"), String("World") >>
 ```
