@@ -60,10 +60,13 @@ main.match(jsonLexer.parse("{'hello':'World'}"));
 
 ### Generic JSon parser
 
-Such previous parser only valid the syntax and do nothing more. In reality the provided library is able to parse and
-build in parallel a result using specific driver implementing `JSonHandler`. For instance a Json
-representation can be parsed and as a result a [Gson element](http://code.google.com/p/google-gson/) 
-is built using a specific handler `GSonBuilder`.
+Such previous parser only valid the syntax and do nothing more. In reality the provided library is able to parse and build in parallel a result using specific driver implementing `JSonHandler`. Previous validation can be done calling validation function.
+
+```java
+JSON.validate(JSon.stream("{'hello':'World'}"));
+```
+
+For instance a Json representation can be parsed and as a result a [Gson element](http://code.google.com/p/google-gson/) is built using a specific handler `GSonBuilder`.
 
 ``` java
 JSon.withHandler(new GSonBuilder()).match(JSon.stream("{'hello':'World'}"));
