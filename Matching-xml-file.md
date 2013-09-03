@@ -18,7 +18,7 @@ Lexer cdataLexer = new Lexer().
 
 Lexer commentLexer = new Lexer().
         tokenizers(Tokenizer.Kwd("<!--"), Tokenizer.Kwd("-->")).
-        tokenizers(Texttokenizer(".*?(?=--)"));
+        tokenizers(TextTokenizer(".*?(?=--)"));
 ```
 
 ### Naive XML Parsers
