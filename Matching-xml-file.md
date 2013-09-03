@@ -4,7 +4,7 @@ XML definition text has two different definitions. First one was a sequence of c
 #### Naive XML Lexers
 
 ``` java
-Lexer elementLexer = new Lexer().
+Lexer mainLexer = new Lexer().
         skip("\\s+").
         tokenizers(Tokenizer.Kwd("</"), Tokenizer.Kwd("/>"), Tokenizer.Kwd("<"), Tokenizer.Kwd(">"), Tokenizer.Kwd("=")).
         tokenizers(Tokenizer.String(), Tokenizer.QuotedString(), JavaLexer.IDENT);
@@ -26,13 +26,13 @@ Lexer commentLexer = new Lexer().
 ``` java
 Matcher<TokenStream, Boolean> main, elements, comment, element, text, cdata, attributes;
 
-main = parser(Matcher.<TokenStream, Boolean>create(), elementLexer);
-elements = parser(Matcher.<TokenStream, Boolean>create(), elementLexer);
+main = parser(Matcher.<TokenStream, Boolean>create());
+elements = parser(Matcher.<TokenStream, Boolean>create());
 comment = parser(Matcher.<TokenStream, Boolean>create(), commentLexer);
 text = parser(Matcher.<TokenStream, Boolean>create(), textLexer);
 cdata = parser(Matcher.<TokenStream, Boolean>create(), cdataLexer);
-element = parser(Matcher.<TokenStream, Boolean>create(), elementLexer);
-attributes = parser(Matcher.<TokenStream, Boolean>create(), elementLexer);
+element = parser(Matcher.<TokenStream, Boolean>create());
+attributes = parser(Matcher.<TokenStream, Boolean>create());
 
 // main       ::= comment* element comment*
 // elements   ::= (comment | cdata | text | element) elements?
@@ -52,5 +52,5 @@ element.caseOf(Seq(Kwd("<"), Ident(var), Opt(attributes), Kwd(">"), Opt(elements
                 when((String o1, String o2) -> o1.equals(o2)).then.value(true);
 attributes.caseOf(Seq(Ident, Kwd("="), String, Opt(attributes))).then.value(true);
 
-main.match(elementLexer.parse("<say> Hello World ! </say>");
+main.match(mainLexer.parse("<say> Hello World ! </say>");
 ```
