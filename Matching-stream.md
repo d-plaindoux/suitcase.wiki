@@ -15,9 +15,10 @@ is able to recognize strict string called keyword and skipped elements.
 ``` java
 Lexer lexer = new Lexer().
                   // Number and String
-                  recognizers(Float(), Hexa(), Int(), String(), QuotedString()).
+                  tokenizers(Tokenizer.Float(), Tokenizer.Hexa(), Tokenizer.Int()).
+                  tokenizers(Tokenizer.String(), Tokenizer.QuotedString()).
                   // Identifier
-                  recognizers(Ident("([\\p{L}_$][\\p{L}\\p{N}_$]*\\.)*[\\p{L}_$][\\p{L}\\p{N}_$]*")).
+                  tokenizers(Tokenizer.Ident("([\\p{L}_$][\\p{L}\\p{N}_$]*\\.)*[\\p{L}_$][\\p{L}\\p{N}_$]*")).
                   // Skip spaces
                   skip("\\s+");
 
