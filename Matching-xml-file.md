@@ -37,6 +37,7 @@ attributes = parser(Matcher.<TokenStream, Boolean>create(), elementLexer);
 // main ::= comment* element comment*
 main.caseOf(Seq(Opt(comment),element,Opt(comment)).then.value(true);
 
+// elements ::= (comment | cdata | text | element)+
 elements.caseOf(Seq(Alt(comment, cdata, text, element), Opt(elements))).then.value(true);
 
 comment.caseOf(Seq(Kwd("<!--"), Text, Kwd("-->"),Opt(comment))).then.value(true);
