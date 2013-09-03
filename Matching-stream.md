@@ -28,6 +28,28 @@ lexer.parse("42 Hello 'World'");
 
 Parsing is not meant to parse the whole stream once it has been initiated. In fact the tokenization is performed each time a new token is required calling `nextToken()` method. This is important because this enables the capability to change the lexer on the fly calling `setLexer(lexer)` each time it's required.
 
+``` java
+Lexer ints = new Lexer().
+                  tokenizers(Tokenizer.Float(), Tokenizer.Hexa(), Tokenizer.Int()).
+                  skip("\\s+");
+
+Lexer strings = new Lexer().
+                  tokenizers(Tokenizer.String(), Tokenizer.Hexa(), Tokenizer.Int()).
+                  skip("\\s+");
+
+Lexer idents = new Lexer().
+                  tokenizers(Tokenizer.Ident("[a-zA-Z]+").
+                  skip("\\s+");
+
+TokenStream stream = ints.parse("42 Hello 'World'");
+stream.nextToken();
+
+stream.setLexer(idents); stream.nextToken();
+stream.setLexer(strings); stream.nextToken();
+
+// produces the token stream  << Int(42), Ident("Hello"), String("World") >>
+```
+
 ### Parser
 
 A set of cases able to match such token stream is proposed. These cases can be:
