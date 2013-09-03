@@ -55,7 +55,7 @@ value.caseOf(Alt(main, String, Int, Float, Kwd(Regex("null|true|false")))).then.
 Therefore such functionality can be called easily in order to parse and validate a sequence of characters.
 
 ``` java
-JSon.validate(JSon.stream("{'hello':'World'}");
+main.match(jsonLexer.parse("{'hello':'World'}"));
 ```
 
 ### Generic JSon parser
