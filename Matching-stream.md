@@ -22,9 +22,11 @@ Lexer lexer = new Lexer().
                   // Skip spaces
                   skip("\\s+");
 
-lexer.parse("42 Hello 'World'").nextToken().nextToken().nextToken();
-// produces a stream  << Int(42), Ident("Hello"), String("World") >>
+lexer.parse("42 Hello 'World'");
+// produces on-demand a token stream  << Int(42), Ident("Hello"), String("World") >>
 ```
+
+Parsing is not meant to parse the whole stream once it has been initiated. In fact the tokenization is performed each time a new token is required calling `nextToken()` method. This is important because this enables the capability to change the lexer on the fly calling `setLexer(lexer)` each time it's required.
 
 ### Parser
 
