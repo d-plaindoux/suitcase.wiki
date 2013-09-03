@@ -29,9 +29,9 @@ Matcher<TokenStream, Boolean> main, elements, comment, element, text, cdata, att
 main = parser(Matcher.<TokenStream, Boolean>create(), elementLexer);
 elements = parser(Matcher.<TokenStream, Boolean>create(), elementLexer);
 comment = parser(Matcher.<TokenStream, Boolean>create(), commentLexer);
-element = parser(Matcher.<TokenStream, Boolean>create(), elementLexer);
 text = parser(Matcher.<TokenStream, Boolean>create(), textLexer);
 cdata = parser(Matcher.<TokenStream, Boolean>create(), cdataLexer);
+element = parser(Matcher.<TokenStream, Boolean>create(), elementLexer);
 attributes = parser(Matcher.<TokenStream, Boolean>create(), elementLexer);
 
 // main       ::= comment* element comment*
