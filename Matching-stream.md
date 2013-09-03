@@ -46,8 +46,8 @@ we are able to build generic stream parser with a given lexer.
 
 ``` java
 Lexer lexer = new Lexer().  
-                  recognizers(Int()).
-                  recognizers(Keyword("+"),Keyword("-"),Keyword("("),Keyword(")")).
+                  tokenizers(Tokenizer.Int()).
+                  tokenizers(Tokenizer.Kwd("+"),Tokenizer.Kwd("-"),Tokenizer.Kwd("("),Tokenizer.Kwd(")")).
                   skip("\\s+");
 
 // expr  ::= sexpr '+' expr | sexpr '-' expr | sexpr
