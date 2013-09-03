@@ -6,19 +6,19 @@ XML definition text has two different definitions. First one was a sequence of c
 ``` java
 Lexer elementLexer = new Lexer().
         skip("\\s+").
-        recognizers(Keyword("</"), Keyword("/>"), Keyword("<"), Keyword(">"), Keyword("=")).
-        recognizers(TokenRecognizer.String(), TokenRecognizer.QuotedString(), JavaLexer.IDENT);
+        tokenizers(Tokenizer.Kwd("</"), Tokenizer.Kwd("/>"), Tokenizer.Kwd("<"), Tokenizer.Kwd(">"), Tokenizer.Kwd("=")).
+        tokenizers(Tokenizer.String(), Tokenizer.QuotedString(), JavaLexer.IDENT);
 
 Lexer textLexer = new Lexer().
-        recognizers(TextRecognizer("[^<]+"));
+        tokenizers(TextTokenizer("[^<]+"));
 
 Lexer cdataLexer = new Lexer().
-        recognizers(Keyword("<![CDATA["), Keyword("]]>")).
-        recognizers(TextRecognizer(".*?(?=]]>)"));
+        tokenizers(Tokenizer.Kwd("<![CDATA["), Tokenizer.Kwd("]]>")).
+        tokenizers(TextTokenizer(".*?(?=]]>)"));
 
 Lexer commentLexer = new Lexer().
-        recognizers(Keyword("<!--"), Keyword("-->")).
-        recognizers(TextRecognizer(".*?(?=--)"));
+        tokenizers(Tokenizer.Kwd("<!--"), Tokenizer.Kwd("-->")).
+        tokenizers(Texttokenizer(".*?(?=--)"));
 ```
 
 ### Naive XML Parsers
