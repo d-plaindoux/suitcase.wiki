@@ -18,7 +18,7 @@ Lexer lexer = new Lexer().
                   tokenizers(Tokenizer.Float(), Tokenizer.Hexa(), Tokenizer.Int()).
                   tokenizers(Tokenizer.String(), Tokenizer.QuotedString()).
                   // Identifier
-                  tokenizers(Tokenizer.Ident("([\\p{L}_$][\\p{L}\\p{N}_$]*\\.)*[\\p{L}_$][\\p{L}\\p{N}_$]*")).
+                  tokenizers(Tokenizer.Ident("[a-zA-Z]+")).
                   // Skip spaces
                   skip("\\s+");
 
