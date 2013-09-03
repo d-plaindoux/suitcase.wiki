@@ -43,7 +43,7 @@ cdata.caseOf(Seq(Kwd("<![CDATA["), Text, Kwd("]]>"))).then.value(true);
 text.caseOf(Text).then.value(true);
 element.caseOf(Seq(Kwd("<"), Ident, Opt(attributes), Kwd("/>"))).then.value(true);
 element.caseOf(Seq(Kwd("<"), Ident(var), Opt(attributes), Kwd(">"), Opt(content), Kwd("</"), Ident(var), Kwd(">"))).
-                then.function((String o1, String o2) -> o1.equals(o2));
+                when((String o1, String o2) -> o1.equals(o2)).then.value(true);
 
 attributes.caseOf(Seq(Ident, Kwd("="), String, Opt(attributes))).then.value(true);
 
