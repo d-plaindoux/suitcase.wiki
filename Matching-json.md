@@ -52,7 +52,7 @@ values.caseOf(Seq(value, Opt(Kwd(","), values))).then.value(true);
 value.caseOf(Alt(main, String, Int, Float, Kwd(Regex("null|true|false")))).then.value(true);
 ```
 
-Therefore such functionality can be called easily in order to parse and validate a character sequence.
+Therefore such functionality can be called easily in order to parse and validate a sequence of characters.
 
 ``` java
 JSon.validate(JSon.stream("{'hello':'World'}");
