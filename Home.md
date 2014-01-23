@@ -4,7 +4,7 @@ In this document we cover problematic linked to structural decomposition done us
 
 ### Basic Cases, Capture and Conditional
 
-* [Type checking and object equality](./wiki/Basic-Matching),
+* [Type checking and object equality](./Basic-Matching),
 * [Defining and using variables](./wiki/Matching-And-Variables)
 
 In addition matching can be done with [conditionals](./wiki/Conditional-Matching). Then matching case can be specialized using predicates.
