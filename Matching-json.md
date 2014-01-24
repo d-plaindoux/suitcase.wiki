@@ -24,7 +24,7 @@ final Lexer jsonLexer = new Lexer().
         tokenizers(Tokenizer.Kwd("["), Tokenizer.Kwd("]"), Tokenizer.Kwd("{"), Tokenizer.Kwd("}")).
         tokenizers(Tokenizer.Kwd(":"), Tokenizer.Kwd(",")).
         tokenizers(Tokenizer.Kwd("null"), Tokenizer.Kwd("true"), Tokenizer.Kwd("false")).
-        tokenizers(Tokenizer.Float(), Tokenizer.Int(), Tokenizer.String(), Tokenizer.QuotedString());
+        tokenizers(Tokenizer.Float(), Tokenizer.Int(), Tokenizer.String());
 ```
 
 ### JSon Validation Parser
@@ -55,7 +55,7 @@ value.caseOf(Alt(main, String, Int, Float, Kwd("null"), Kwd("true"), Kwd("false"
 Therefore such functionality can be called easily in order to parse and validate a sequence of characters.
 
 ``` java
-main.match(jsonLexer.parse("{'hello':'World'}"));
+main.match(jsonLexer.parse("{\"hello\":\"World:\"}"));
 ```
 
 ### Generic JSon parser
@@ -63,11 +63,11 @@ main.match(jsonLexer.parse("{'hello':'World'}"));
 Such previous parser only valid the syntax and do nothing more. In reality the provided library is able to parse and build in parallel a result using specific driver implementing `JSonHandler`. Previous validation can be done calling validation function.
 
 ```java
-JSON.validate(JSon.stream("{'hello':'World'}"));
+JSON.validate(JSon.stream("{\"hello\":\"World:\"}"));
 ```
 
 For instance a Json representation can be parsed and as a result a [Gson element](http://code.google.com/p/google-gson/) is built using a specific handler `GSonBuilder`.
 
 ``` java
-JSon.withHandler(new GSonBuilder()).match(JSon.stream("{'hello':'World'}"));
+JSon.withHandler(new GSonBuilder()).match(JSon.stream("{\"hello\":\"World:\"}"));
 ```
