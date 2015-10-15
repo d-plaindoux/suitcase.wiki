@@ -42,15 +42,15 @@ attributes = parser(Matcher.<TokenStream, Boolean>create());
 // element    ::= "<" Ident attributes? "/>" | "<" Ident attributes? ">" elements? "</" Ident ">"
 // attributes ::= Ident "=" String attributes?
 
-main.caseOf(Seq(Opt(comment),element,Opt(comment)).then.value(true);
-elements.caseOf(Seq(Alt(comment, cdata, text, element), Opt(elements))).then.value(true);
-comment.caseOf(Seq(Kwd("<!--"), Text, Kwd("-->"),Opt(comment))).then.value(true);
-cdata.caseOf(Seq(Kwd("<![CDATA["), Text, Kwd("]]>"))).then.value(true);
-text.caseOf(Text).then.value(true);
-element.caseOf(Seq(Kwd("<"), Ident, Opt(attributes), Kwd("/>"))).then.value(true);
+main.caseOf(Seq(Opt(comment),element,Opt(comment)).then(true);
+elements.caseOf(Seq(Alt(comment, cdata, text, element), Opt(elements))).then(true);
+comment.caseOf(Seq(Kwd("<!--"), Text, Kwd("-->"),Opt(comment))).then(true);
+cdata.caseOf(Seq(Kwd("<![CDATA["), Text, Kwd("]]>"))).then(true);
+text.caseOf(Text).then(true);
+element.caseOf(Seq(Kwd("<"), Ident, Opt(attributes), Kwd("/>"))).then(true);
 element.caseOf(Seq(Kwd("<"), Ident(var), Opt(attributes), Kwd(">"), Opt(elements), Kwd("</"), Ident(var), Kwd(">"))).
-                when((String o1, String o2) -> o1.equals(o2)).then.value(true);
-attributes.caseOf(Seq(Ident, Kwd("="), String, Opt(attributes))).then.value(true);
+                when((String o1, String o2) -> o1.equals(o2)).then(true);
+attributes.caseOf(Seq(Ident, Kwd("="), String, Opt(attributes))).then(true);
 
 main.match(mainLexer.parse("<say> Hello World ! </say>");
 ```
