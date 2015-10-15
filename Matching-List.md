@@ -9,8 +9,8 @@ Then a simple function able to check when a list is empty can be proposed using 
 ``` java
 final Matcher<List<Object>, Boolean> isEmpty = Matcher.create();
 
-isEmpty.caseOf(Empty).then.value(true);
-isEmpty.caseOf(_).then.value(false);
+isEmpty.caseOf(Empty).then(true);
+isEmpty.caseOf(__).then(false);
 
 isEmpty.match(Arrays.<Object>asList());            // == true
 isEmpty.match(Arrays.<Object>asList(1));           // == false
@@ -24,8 +24,8 @@ able to add all integers in a given list.
 ``` java
 final Matcher<List<Integer>, Boolean> addAll = Matcher.create();
 
-addAll.caseOf(Empty).then.value(0);
-addAll.caseOf(Cons(var,var)).then.function( (Integer i, List<Integer> l) -> i + allAdd.match(l) );
+addAll.caseOf(Empty).then(0);
+addAll.caseOf(Cons(var,var)).then( (Integer i, List<Integer> l) -> i + allAdd.match(l) );
 
 addAll.match(Arrays.<Integer>asList());          // == 0
 addAll.match(Arrays.<Integer>asList(1,2,3,4,5)); // == 15
