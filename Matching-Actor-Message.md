@@ -19,7 +19,7 @@ public class MyActor extends UntypedActor {
       caseOf(String.class).then((String message) {
         // Do something with the message
       }).
-      caseOf(_).then(() -> {
+      caseOf(__).then(() -> {
         // Do something else with the message
       }).
       match(message);
