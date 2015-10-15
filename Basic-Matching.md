@@ -12,8 +12,8 @@ For instance the following sample checks if an object is an integer or a string.
 ``` java
 final Matcher<Object, String> typeCase = Matcher.create();
 
-typeCase.caseOf(Integer.class).then.value("int");
-typeCase.caseOf(String.class).then.value("string");
+typeCase.caseOf(Integer.class).then("int");
+typeCase.caseOf(String.class).then("string");
 
 typeCase.match(0);       // == "int"
 typeCase.match("Hello"); // == "string"
@@ -30,8 +30,8 @@ For instance the following sample checks if an integer is <tt>O</tt> or not.
 ``` java
 final Match<Integer, Boolean> isZero = Match.match();
 
-isZero.caseOf(0).then.value(true);
-isZero.caseOf(_).then.value(false);
+isZero.caseOf(0).then(true);
+isZero.caseOf(_).then(false);
     
 isZero.match(0); // == true
 ```
