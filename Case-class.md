@@ -102,8 +102,8 @@ The following examples are given using Java 8 lambda expressions.
 ``` java
 public boolean isZero(int value) {
     return Matcher.<Integer,Boolean>create().
-               caseOf( Zero ).then.value( true ).
-               caseOf( _ ).then.value( false).
+               caseOf( Zero ).then( true ).
+               caseOf( _ ).then( false).
                match(value);
 }
 ```
