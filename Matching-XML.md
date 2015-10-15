@@ -32,13 +32,13 @@ final Matcher<XmlTerm, Integer> nbChars = Matcher.create();
 
 nbChars.
     // #PCDATA
-    caseOf( Text(var) ).then.function( (String o) -> o.length() ).
+    caseOf( Text(var) ).then( (String o) -> o.length() ).
     // <?> _* </?>
-    caseOf( Tag(_, var.of(OptRep(_))) ).then.function( (XmlTerm o) -> nbChars.match(o) ).
+    caseOf( Tag(_, var.of(OptRep(_))) ).then( (XmlTerm o) -> nbChars.match(o) ).
     // _ _+
-    caseOf( Seq(var, var.of(Rep(_))) ).then.function( (XmlTerm o1, XmlTerm o2) -> nbChars.match(o1) + nbChars.match(o2) ).
+    caseOf( Seq(var, var.of(Rep(_))) ).then( (XmlTerm o1, XmlTerm o2) -> nbChars.match(o1) + nbChars.match(o2) ).
     // EMPTY
-    caseOf( Empty ).then.value( 0 );
+    caseOf( Empty ).then( 0 );
 
 final DocumentBuilder builder = DocumentBuilderFactory.newInstance().newDocumentBuilder();
 final Document document;
