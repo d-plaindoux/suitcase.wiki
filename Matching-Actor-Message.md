@@ -17,11 +17,10 @@ public class MyActor extends UntypedActor {
   public void onReceive(Object message) throws Exception {
     Matcher<String,Void>.create().
       caseOf(String.class).then((String message) {
-          // Do something with the message
-        }).
+        // Do something with the message
+      }).
       caseOf(_).then(() -> {
-          // Do something else with the message
-        }
+        // Do something else with the message
       }).
       match(message);
   }
