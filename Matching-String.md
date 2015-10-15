@@ -8,8 +8,8 @@ In the next example this value must be <tt>Hello, World!"</tt>
 ``` java
   final Matcher<String, Boolean> stringCase = Matcher.create();
 
-  stringCase.caseOf( "Hello, World!" ).then.value(true);
-  stringCase.caseOf( _ ).then.value(false);
+  stringCase.caseOf( "Hello, World!" ).then(true);
+  stringCase.caseOf( __ ).then(false);
 
   stringCase.match("Hello, World!");   // == true
   stringCase.match("Bob, Hello");     // == false
@@ -25,8 +25,8 @@ Indeed a string can be matched using inherited equality predicate but the select
 ``` java
   final Matcher<String, Boolean> regexpCase = Matcher.create();
 
-  regexpCase.caseOf( Regex("Hello, .*!") ).then.value(true);
-  regexpCase.caseOf( _ ).then.value(false);
+  regexpCase.caseOf( Regex("Hello, .*!") ).then(true);
+  regexpCase.caseOf( __ ).then(false);
 
   regexpCase.match("Hello, World!");   // == true
   regexpCase.match("Bob, Hello");     // == false
@@ -38,6 +38,6 @@ regular expression. Then when the matching is done value attached to the variabl
 
 ``` java
   ...
-  regexpCase.caseOf( var.of(Regex("Hello, (.*)!")) ).then.function( (List<String> s) -> s.get(1).equals("World") );
+  regexpCase.caseOf( var.of(Regex("Hello, (.*)!")) ).then( (List<String> s) -> s.get(1).equals("World") );
   ...
 ```
