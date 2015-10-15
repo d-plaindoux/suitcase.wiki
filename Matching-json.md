@@ -44,12 +44,12 @@ member  = parser(Matcher.create());
 values  = parser(Matcher.create());
 
 main.caseOf(Alt(object, array)).then.value(true);
-object.caseOf(Seq(Kwd("{"), Opt(members), Kwd("}"))).then.value(true);
-array.caseOf(Seq(Kwd("["), Opt(values), Kwd("]"))).then.value(true);
-members.caseOf(Seq(member, Opt(Kwd(","), members))).then.value(true);
-member.caseOf(Seq(String, Kwd(":"), value)).then.value(true);
-values.caseOf(Seq(value, Opt(Kwd(","), values))).then.value(true);
-value.caseOf(Alt(main, String, Int, Float, Kwd("null"), Kwd("true"), Kwd("false")))).then.value(true);
+object.caseOf(Seq(Kwd("{"), Opt(members), Kwd("}"))).then(true);
+array.caseOf(Seq(Kwd("["), Opt(values), Kwd("]"))).then(true);
+members.caseOf(Seq(member, Opt(Kwd(","), members))).then(true);
+member.caseOf(Seq(String, Kwd(":"), value)).then(true);
+values.caseOf(Seq(value, Opt(Kwd(","), values))).then(true);
+value.caseOf(Alt(main, String, Int, Float, Kwd("null"), Kwd("true"), Kwd("false")))).then(true);
 ```
 
 Therefore such functionality can be called easily in order to parse and validate a sequence of characters.
