@@ -9,7 +9,7 @@ The object decomposition capability is given by a class implementing the followi
 ``` java
 @FunctionalInterface
 public interface Case<T> {
-    Option<MatchResult> unapply(T t);
+    Optional<MatchResult> unapply(T t);
 
     default List<Class> variableTypes() {
         return Collections.emptyList();
@@ -33,12 +33,12 @@ integer in [the model of Peano axioms](http://en.wikipedia.org/wiki/Peano_axioms
 ``` java
 @CaseType(Integer.class)
 public class Zero implements Case<Integer> {
-    public Option<MatchResult> unapply(Integer value) {
+    public Optional<MatchResult> unapply(Integer value) {
         if (value == 0) {
-            return new Option.Some<>(new MatchResult(value));
+            return new Optional.of(new MatchResult(value));
         }
          
-        return new Option.None<>();
+        return new Optional.empty();
     }
 }
 ```
@@ -54,15 +54,15 @@ public class Succ implements Case<Integer> {
         this.value = Cases.fromObject(o1);
     }
 
-    public Option<MatchResult> unapply(Integer value) {
+    public Optional<MatchResult> unapply(Integer value) {
         if (value > 0) {
-            final Option<MatchResult> result = this.value.unapply(value - 1);
-            if (!result.isNone()) {
+            final Optional<MatchResult> result = this.value.unapply(value - 1);
+            if (result.isPresent()) {
                 return new MatchResult(value).with(result.value());
             }
         }
 
-        return new Option.None<>();
+        return new Optional.empty();
     }
 
     public List<Class> variableTypes() {
