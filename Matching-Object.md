@@ -8,7 +8,7 @@ The following example matches the string object using `String#getBytes()` access
 ``` java
 final Matcher<Object, Integer> bytesMatcher = Matcher.create();
 
-bytesMatcher.caseOf( Obj(Att("bytes", var)) ).then.value( (byte[] b) -> b.length );
+bytesMatcher.caseOf( Obj(Att("bytes", var)) ).then( (byte[] b) -> b.length );
 bytesMatcher.caseOf( __ ).then(0);
 
 bytesMatcher.match("Hello, World!"); // == 13
