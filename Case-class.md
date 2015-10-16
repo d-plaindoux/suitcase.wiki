@@ -31,13 +31,14 @@ integer in [the model of Peano axioms](http://en.wikipedia.org/wiki/Peano_axioms
 #### Zero Case
 
 ``` java
+@CaseType(Integer.class)
 public class Zero implements Case<Integer> {
     public Option<MatchResult> unapply(Integer value) {
         if (value == 0) {
             return new Option.Some<>(new MatchResult(value));
-        } else {
-            return new Option.None<>();
         }
+         
+        return new Option.None<>();
     }
 }
 ```
@@ -45,11 +46,14 @@ public class Zero implements Case<Integer> {
 #### Succ(_) Case
 
 ``` java
+@CaseType(Integer.class)
 public class Succ implements Case<Integer> {
     private final Case<Integer> value;
+
     public Succ(Object o1) {
         this.value = Cases.fromObject(o1);
     }
+
     public Option<MatchResult> unapply(Integer value) {
         if (value > 0) {
             final Option<MatchResult> result = this.value.unapply(value - 1);
@@ -60,6 +64,7 @@ public class Succ implements Case<Integer> {
 
         return new Option.None<>();
     }
+
     public List<Class> variableTypes() {
         return value.variableTypes();
     }
