@@ -6,10 +6,10 @@ SuitCase by the pattern `__`.
 ``` java
 final Matcher<Object, Boolean> trueCase = Matcher.create();
 
-typeCase.caseOf(__).then(true);
+trueCase.caseOf(__).then(true);
 
-typeCase.match(0);       // == true
-typeCase.match("Hello"); // == true
+trueCase.match(0);       // == true
+trueCase.match("Hello"); // == true
 ```
 
 ### Matching and Typing
