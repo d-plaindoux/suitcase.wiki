@@ -7,10 +7,12 @@ check and highlight encapsulated data hold by object internal states.
 The object decomposition capability is given by a class implementing the following interface. 
 
 ``` java
+@FunctionalInterface
 public interface Case<T> {
     Option<MatchResult> unapply(T t);
-    List<Class> variableTypes() default {
-        return new ArrayList<>();
+
+    default List<Class> variableTypes() {
+        return Collections.emptyList();
     }
 }
 ```
