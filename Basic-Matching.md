@@ -3,6 +3,15 @@
 The first simple pattern is the one able to accept any object without condition. This is proposed in
 SuitCase by the pattern `__`.
 
+``` java
+final Matcher<Object, Boolean> trueCase = Matcher.create();
+
+typeCase.caseOf(__).then(true);
+
+typeCase.match(0);       // == true
+typeCase.match("Hello"); // == true
+```
+
 ### Matching and Typing
 
 This pattern matching also offers a simple mechanism able to discriminate objects using their types.
