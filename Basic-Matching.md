@@ -1,7 +1,7 @@
 ### Matching any Object
 
 The first simple pattern is the one able to accept any object without condition. This is proposed in
-SuitCase by the pattern `_`.
+SuitCase by the pattern `__`.
 
 ### Matching and Typing
 
