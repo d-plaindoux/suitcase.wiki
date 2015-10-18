@@ -5,7 +5,7 @@ In parallel works have been done based on XML document management using regular 
 ### Case classes for XML matching - A pseudo grammar
 
 Xml pattern matching can expressed by a set of case classes. Xml case can be either
-a tag, a text, a sequence of xml case, an optional xml case, repeatable xml case or both.
+a tag, a text, a sequence of xml case, an optional xml case or a repeatable xml case.
 
 ``` 
 XmlCase ::=
@@ -25,7 +25,9 @@ XmlAtt ::=
 
 ### Example using Xml Pattern Matching
 
-The following example compute the number of characters which is contained in an XML document. For this purpose  matching is first done for atomic terms like text and tags and the two last cases propose the structural decomposition for the term sequence. For conciseness all functions are written using Java 8 lambda.
+The following example computes the number of characters which is contained in an XML document. 
+For this purpose  matching is first done for atomic terms like text and tags and the two last 
+cases propose the structural decomposition for the term sequence.
 
 ``` java
 final Matcher<XmlTerm, Integer> nbChars = Matcher.create();
