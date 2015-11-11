@@ -1,3 +1,5 @@
+## Deprecated / Design in review
+
 Using SuitCase and GenLex module the JSon parsing be achieved using dedicated stream token and parse cases
 like the one designed using [Scala combinator parsing](http://booksites.artima.com/programming_in_scala_2ed/examples/html/ch33.html). The principle here is based on a recursive descent parser approach which backtracks when it's necessary. Finally, combinators like choices, sequences are not monadic implying more complex pipelining.
 
