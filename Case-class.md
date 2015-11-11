@@ -8,12 +8,8 @@ The object decomposition capability is given by a class implementing the followi
 
 ``` java
 @FunctionalInterface
-public interface Case<T> {
-    Optional<MatchResult> unapply(T t);
-
-    default List<Class> variableTypes() {
-        return Collections.emptyList();
-    }
+public interface Case<T,C> {
+    Optional<C> unapply(T t);
 }
 ```
 
@@ -32,10 +28,10 @@ integer in [the model of Peano axioms](http://en.wikipedia.org/wiki/Peano_axioms
 
 ``` java
 @CaseType(Integer.class)
-public class Zero implements Case<Integer> {
-    public Optional<MatchResult> unapply(Integer value) {
+public class Zero implements Case.WithoutCapture<Integer, Integer> {
+    public Optional<Result.WithoutCapture<Integer>> unapply(Integer value) {
         if (value == 0) {
-            return new Optional.of(new MatchResult(value));
+            return new Optional.of(Result.success(value));
         }
          
         return new Optional.empty();
@@ -46,27 +42,19 @@ public class Zero implements Case<Integer> {
 #### Succ(_) Case
 
 ``` java
-@CaseType(Integer.class)
-public class Succ implements Case<Integer> {
-    private final Case<Integer> value;
+public class Succ<C> implements Case<Integer,C> {
+    private final Case<Integer,C> value;
 
-    public Succ(Object o1) {
-        this.value = Cases.fromObject(o1);
+    public Succ(Case<Integer,C> aCase) {
+        this.value = aCase;
     }
 
-    public Optional<MatchResult> unapply(Integer value) {
+    public Optional<C> unapply(Integer value) {
         if (value > 0) {
-            final Optional<MatchResult> result = this.value.unapply(value - 1);
-            if (result.isPresent()) {
-                return new MatchResult(value).with(result.value());
-            }
+            return this.value.unapply(value - 1);
         }
 
         return new Optional.empty();
-    }
-
-    public List<Class> variableTypes() {
-        return value.variableTypes();
     }
 }
 ```
@@ -88,9 +76,13 @@ With Java this can be done naturally by the following factory where Zero is a ca
 
 ``` java
 public final class Peano {
-    static public Case<Integer> Zero = new Zero();
-    static public Case<Integer> Succ(Object object) {
-        return new Succ(object);
+    static public Case.WithoutCapture<Integer, Integer> Zero = new Zero();
+
+    static public <C> Case.WithoutCapture<Integer, C> Succ(Case.WithoutCapture<Integer, C> object) {
+        return Case.WithoutCapture.adapt(new Succ<>(object));
+    }
+    static public <C> Case.WithCapture<Integer, C> Succ(Case.WithCapture<Integer, C> object) {
+        return Case.WithCapture.adapt(new Succ<>(object));
     }
 }
 ```
@@ -110,7 +102,7 @@ The following examples are given using Java 8 lambda expressions.
 public boolean isZero(int value) {
     return Matcher.<Integer,Boolean>create().
                caseOf( Zero ).then( true ).
-               caseOf( __ ).then( false).
+               caseOf( Any() ).then( false).
                match(value);
 }
 ```
@@ -122,8 +114,8 @@ public int isEven(int value) {
     final Matcher<Integer,Boolean> isEven = Matcher.create();
 
     isEven.caseOf( Zero ).then( true );
-           caseOf( Succ(Succ(var)) ).then( isEven::match );
-           caseOf( __ ).then( false );
+           caseOf( Succ(Succ(Var())) ).then( isEven::match );
+           caseOf( Any() ).then( false );
 
     return isEven.match(value);
 }
