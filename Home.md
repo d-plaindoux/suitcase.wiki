@@ -17,7 +17,7 @@ In addition matching can be done with [conditionals](./Conditional-Matching). Th
 
 ### Complex cases for XML and POJOs
 
-* [Matching XML](./Matching-XML) or
+* **deprecated** [Matching XML](./Matching-XML) or
 * [Matching Object](./Matching-Object).
 
 ### Ad-Hoc cases: Design on demand
@@ -34,5 +34,5 @@ A [Generic Parser mechanism](./Matching-Stream) based on expression synthesis us
 
 See also:
 
-* the [JSON](./Matching-JSON) structure recognition.
-* the [XML](./Matching-XML-file) structure recognition
+* **deprecated** the [JSON](./Matching-JSON) structure recognition.
+* **deprecated** the [XML](./Matching-XML-file) structure recognition
