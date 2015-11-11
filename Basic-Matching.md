@@ -1,12 +1,12 @@
 ### Matching any Object
 
 The first simple pattern is the one able to accept any object without condition. This is proposed in
-SuitCase by the pattern `__`.
+SuitCase by the pattern `Any()`.
 
 ``` java
 final Matcher<Object, Boolean> trueCase = Matcher.create();
 
-trueCase.caseOf(__).then(true);
+trueCase.caseOf(Any()).then(true);
 
 trueCase.match(0);       // == true
 trueCase.match("Hello"); // == true
@@ -40,7 +40,7 @@ For instance the following sample checks if an integer is <tt>O</tt> or not.
 final Match<Integer, Boolean> isZero = Match.match();
 
 isZero.caseOf(0).then(true);
-isZero.caseOf(__).then(false);
+isZero.caseOf(Any()).then(false);
     
 isZero.match(0); // == true
 ```
