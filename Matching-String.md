@@ -38,6 +38,7 @@ regular expression. Then when the matching is done value attached to the variabl
 
 ``` java
   ...
-  regexpCase.caseOf( Var(Regex("Hello, (.*)!")) ).then(s -> s.get(1).equals("World") );
+  regexpCase.caseOf( Var(Regex("Hello, (.*)!")) )
+            .then(s -> s.get(1).equals("World") );
   ...
 ```
