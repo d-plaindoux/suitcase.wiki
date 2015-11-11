@@ -16,10 +16,10 @@ import smallibs.suitcase.utils.Function0;
 public class MyActor extends UntypedActor {
   public void onReceive(Object message) throws Exception {
     Matcher<Object,Void>.create().
-      caseOf(String.class).then((String message) -> {
+      caseOf(Var(String.class)).then(message -> {
         // Do something with the message
       }).
-      caseOf(__).then(() -> {
+      caseOf(Any()).then(() -> {
         // Do something else with the message
       }).
       match(message);
