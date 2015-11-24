@@ -83,11 +83,11 @@ Match<TokenStream,Integer> expr, sexpr;
 expr = parser(Match.create());
 sexpr = parser(Match.create());
 
-expr.caseOf(Seq(var.of(sexpr),Kwd("+"),var.of(expr))).then((Integer i1, Integer i2) -> i1 + i2);
-expr.caseOf(Seq(var.of(sexpr),Kwd("-"),var.of(expr))).then((Integer i1, Integer i2) -> i1 - i2);
-expr.caseOf(var.of(sexpr)).then((Integer i1) -> i1);
+expr.caseOf(Seq(Var(sexpr),Kwd("+"),Var(expr))).then((Integer i1, Integer i2) -> i1 + i2);
+expr.caseOf(Seq(Var(sexpr),Kwd("-"),Var(expr))).then((Integer i1, Integer i2) -> i1 - i2);
+expr.caseOf(Var(sexpr)).then((Integer i1) -> i1);
 
-sexpr.caseOf(Seq(Kwd("("),var.of(expr),Kwd(")")).then((Integer i1) -> i1);
+sexpr.caseOf(Seq(Kwd("("),Var(expr),Kwd(")")).then((Integer i1) -> i1);
 sexpr.caseOf(Int(var)).then((Integer i1) -> i1);
 
 expr.match(lexer.parse("-1 - (2 + 1)")); // Produces -4
