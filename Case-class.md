@@ -27,9 +27,9 @@ integer in [the model of Peano axioms](http://en.wikipedia.org/wiki/Peano_axioms
 #### Zero Case
 
 ``` java
- public static Case0<Integer, Integer> Zero = new Case0<Integer, Integer>(
-     p -> p == 0 ? Optional.of(0) : Optional.empty()
- );
+  static WithoutCapture<Integer, Integer> Zero = new Case0<Integer, Integer>(
+      p -> p == 0 ? Optional.of(0) : Optional.empty()
+  ).$();
 ```
 
 #### Succ(_) Case
@@ -58,22 +58,15 @@ With Java this can be done naturally by the following factory where Zero is a ca
 
 ``` java
 public interface Peano {
-    /* Generic patterns */
-
-    static Case0<Integer, Integer> Zero = new Case0<Integer, Integer>(
+    
+    static WithoutCapture<Integer, Integer> Zero = new Case0<Integer, Integer>(
             p -> p == 0 ? Optional.of(0) : Optional.empty()
-    );
+    ).$();
 
     static Case1<Integer, Integer, Integer> Succ = new Case1<>(
             p -> p > 0 ? Optional.of(p) : Optional.empty(),
             p -> p - 1
     );
-
-    /* Specific patterns */
-
-    static WithoutCapture<Integer, Integer> Zero() {
-        return Zero.$();
-    }
 
     static WithoutCapture<Integer, Integer> Succ(int i) {
         return Succ.$(Constant(i));
@@ -103,7 +96,7 @@ The following examples are given using Java 8 lambda expressions.
 ``` java
 public boolean isZero(int value) {
     return Matcher.<Integer,Boolean>create().
-               caseOf( Zero() ).then( true ).
+               caseOf( Zero ).then( true ).
                caseOf( Any() ).then( false).
                match(value);
 }
@@ -115,7 +108,7 @@ public boolean isZero(int value) {
 public int isEven(int value) {
     final Matcher<Integer,Boolean> isEven = Matcher.create();
 
-    isEven.caseOf( Zero() ).then( true );
+    isEven.caseOf( Zero ).then( true );
            caseOf( Succ(Succ(Var())) ).then( isEven::match );
            caseOf( Any() ).then( false );
 
