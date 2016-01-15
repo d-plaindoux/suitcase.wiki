@@ -57,29 +57,29 @@ case class Succ(Peano p) extends Peano
 With Java this can be done naturally by the following factory where Zero is a case object.
 
 ``` java
-public final class Peano {
-/* Generic patterns */
+public interface Peano {
+    /* Generic patterns */
 
-    public static Case0<Integer, Integer> Zero = new Case0<Integer, Integer>(
+    static Case0<Integer, Integer> Zero = new Case0<Integer, Integer>(
             p -> p == 0 ? Optional.of(0) : Optional.empty()
     );
 
-    public static Case1<Integer, Integer, Integer> Succ = new Case1<>(
+    static Case1<Integer, Integer, Integer> Succ = new Case1<>(
             p -> p > 0 ? Optional.of(p) : Optional.empty(),
             p -> p - 1
     );
 
     /* Specific patterns */
 
-    public static WithoutCapture<Integer, Integer> Zero() {
+    static WithoutCapture<Integer, Integer> Zero() {
         return Zero.$();
     }
 
-    public static WithoutCapture<Integer, Integer> Succ(int i) {
+    static WithoutCapture<Integer, Integer> Succ(int i) {
         return Succ.$(Constant(i));
     }
 
-    public static <C> WithoutCapture<Integer, C> Succ(WithoutCapture<Integer, C> aCase) {
+    static <C> WithoutCapture<Integer, C> Succ(WithoutCapture<Integer, C> aCase) {
         return Succ.$(aCase);
     }
 
