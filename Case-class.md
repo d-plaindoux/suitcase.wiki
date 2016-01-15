@@ -103,7 +103,7 @@ The following examples are given using Java 8 lambda expressions.
 ``` java
 public boolean isZero(int value) {
     return Matcher.<Integer,Boolean>create().
-               caseOf( Zero ).then( true ).
+               caseOf( Zero() ).then( true ).
                caseOf( Any() ).then( false).
                match(value);
 }
@@ -115,7 +115,7 @@ public boolean isZero(int value) {
 public int isEven(int value) {
     final Matcher<Integer,Boolean> isEven = Matcher.create();
 
-    isEven.caseOf( Zero ).then( true );
+    isEven.caseOf( Zero() ).then( true );
            caseOf( Succ(Succ(Var())) ).then( isEven::match );
            caseOf( Any() ).then( false );
 
