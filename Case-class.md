@@ -27,36 +27,18 @@ integer in [the model of Peano axioms](http://en.wikipedia.org/wiki/Peano_axioms
 #### Zero Case
 
 ``` java
-@CaseType(Integer.class)
-public class Zero implements Case.WithoutCapture<Integer, Integer> {
-    public Optional<Result.WithoutCapture<Integer>> unapply(Integer value) {
-        if (value == 0) {
-            return new Optional.of(Result.success(value));
-        }
-         
-        return new Optional.empty();
-    }
-}
+ public static Case0<Integer, Integer> Zero = new Case0<Integer, Integer>(
+     p -> p == 0 ? Optional.of(0) : Optional.empty()
+ );
 ```
 
 #### Succ(_) Case
 
 ``` java
-public class Succ<C> implements Case<Integer,C> {
-    private final Case<Integer,C> value;
-
-    public Succ(Case<Integer,C> aCase) {
-        this.value = aCase;
-    }
-
-    public Optional<C> unapply(Integer value) {
-        if (value > 0) {
-            return this.value.unapply(value - 1);
-        }
-
-        return new Optional.empty();
-    }
-}
+ public static Case1<Integer, Integer, Integer> Succ = new Case1<>(
+     p -> p > 0 ? Optional.of(p) : Optional.empty(),
+     p -> p - 1
+ );
 ```
 
 ### Putting all together ...
@@ -76,13 +58,33 @@ With Java this can be done naturally by the following factory where Zero is a ca
 
 ``` java
 public final class Peano {
-    static public Case.WithoutCapture<Integer, Integer> Zero = new Zero();
+/* Generic patterns */
 
-    static public <C> Case.WithoutCapture<Integer, C> Succ(Case.WithoutCapture<Integer, C> object) {
-        return Case.WithoutCapture.adapt(new Succ<>(object));
+    public static Case0<Integer, Integer> Zero = new Case0<Integer, Integer>(
+            p -> p == 0 ? Optional.of(0) : Optional.empty()
+    );
+
+    public static Case1<Integer, Integer, Integer> Succ = new Case1<>(
+            p -> p > 0 ? Optional.of(p) : Optional.empty(),
+            p -> p - 1
+    );
+
+    /* Specific patterns */
+
+    public static WithoutCapture<Integer, Integer> Zero() {
+        return Zero.$();
     }
-    static public <C> Case.WithCapture<Integer, C> Succ(Case.WithCapture<Integer, C> object) {
-        return Case.WithCapture.adapt(new Succ<>(object));
+
+    public static WithoutCapture<Integer, Integer> Succ(int i) {
+        return Succ.$(Constant(i));
+    }
+
+    public static <C> WithoutCapture<Integer, C> Succ(WithoutCapture<Integer, C> aCase) {
+        return Succ.$(aCase);
+    }
+
+    public static <C> WithCapture<Integer, C> Succ(WithCapture<Integer, C> aCase) {
+        return Succ.$(aCase);
     }
 }
 ```
