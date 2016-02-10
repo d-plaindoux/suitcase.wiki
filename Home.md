@@ -17,7 +17,6 @@ In addition matching can be done with [conditionals](./Conditional-Matching). Th
 
 ### Complex cases for XML and POJOs
 
-* **deprecated** [Matching XML](./Matching-XML) or
 * [Matching Object](./Matching-Object).
 
 ### Ad-Hoc cases: Design on demand
@@ -27,12 +26,3 @@ A description explaining how case class is designed is given in the [Case class 
 ### Pattern Matching in action: Akka event handler
 
 Using this mechanism [Akka actors receiver](./Matching-Actor-Message) can be done easily for Java implementation of course since Scala already provides case class paradigm in the language.
-
-## Generic Parser 
-
-A [Generic Parser mechanism](./Matching-Stream) based on expression synthesis using tokens recognition is available. 
-
-See also:
-
-* **deprecated** the [JSON](./Matching-JSON) structure recognition.
-* **deprecated** the [XML](./Matching-XML-file) structure recognition
