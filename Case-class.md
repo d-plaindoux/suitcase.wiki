@@ -76,7 +76,7 @@ public interface Peano {
         return Succ.$(aCase);
     }
 
-    public static <C> WithCapture<Integer, C> Succ(WithCapture<Integer, C> aCase) {
+    static <C> WithCapture<Integer, C> Succ(WithCapture<Integer, C> aCase) {
         return Succ.$(aCase);
     }
 }
