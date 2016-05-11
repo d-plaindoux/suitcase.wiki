@@ -109,7 +109,7 @@ public int isEven(int value) {
     final Matcher<Integer,Boolean> isEven = Matcher.create();
 
     isEven.caseOf( Zero ).then( true );
-           caseOf( Succ(Succ(Var())) ).then( isEven::match );
+           caseOf( Succ(Succ(Var())) ).then( isEven::match ); // &eta;-reduction
            caseOf( Any() ).then( false );
 
     return isEven.match(value);
