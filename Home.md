@@ -11,7 +11,7 @@ In addition matching can be done with [conditionals](./Conditional-Matching). Th
 
 * [Matching string and Regular expressions](./Matching-String)
 * [List decomposition](./Matching-List),
-* [Map decomposition](./Matching-Map),
+* [Map decomposition](./Matching-Map-Entry),
 
 ## Complex cases for XML and POJOs
 
